@@ -63,7 +63,7 @@ Although the numbers look fairly complete for each column, overall the distribut
 
 For a time series, we also want complete years.  Looking at just a few locations, the distribution of the dates gives complete years for 2013-2017 with 2018 only having the first two months of data.
 
-
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-1.png)
 
 Given the number of permits, we can try to use the given 'Location' column, however that also proves problematic as there are 42 different locations.
 
