@@ -13,4 +13,56 @@ Due to the type of data involved, we will use some minimal geographical data to 
 
 # Data Engineering
 
-A quick examination of this data revel
+A quick examination of this data reveals how much of the information is missing.
+
+```python
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 198900 entries, 0 to 198899
+Data columns (total 36 columns):
+Permit Number                             198900 non-null object
+Permit Type                               198900 non-null int64
+Permit Type Definition                    198900 non-null object
+Permit Creation Date                      198900 non-null object
+Block                                     198900 non-null object
+Lot                                       198900 non-null object
+Street Number                             198900 non-null int64
+Street Name                               198900 non-null object
+Street Suffix                             196132 non-null object
+Description                               198610 non-null object
+Current Status                            198900 non-null object
+Current Status Date                       198900 non-null object
+Filed Date                                198900 non-null object
+Issued Date                               183960 non-null object
+Completed Date                            97191 non-null object
+First Construction Document Date          183954 non-null object
+Number of Existing Stories                156116 non-null float64
+Number of Proposed Stories                156032 non-null float64
+Permit Expiration Date                    147020 non-null object
+Estimated Cost                            160834 non-null float64
+Revised Cost                              192834 non-null float64
+Existing Use                              157786 non-null object
+Existing Units                            147362 non-null float64
+Proposed Use                              156461 non-null object
+Proposed Units                            147989 non-null float64
+Plansets                                  161591 non-null float64
+Existing Construction Type                155534 non-null float64
+Existing Construction Type Description    155534 non-null object
+Proposed Construction Type                155738 non-null float64
+Proposed Construction Type Description    155738 non-null object
+Supervisor District                       197183 non-null float64
+Neighborhoods - Analysis Boundaries       197175 non-null object
+Zipcode                                   197184 non-null float64
+Location                                  197200 non-null object
+Record ID                                 198900 non-null int64
+Year                                      198900 non-null object
+dtypes: float64(11), int64(3), object(22)
+memory usage: 54.6+ MB
+```
+
+Although the numbers look fairly complete for each column, overall the distribution leads to most rows having at least one NaN.  This may be because the types of permit work may not require filling out each column.  The basic permit information, however, is complete, so we can go off that.
+
+Given the number of permits, we can try to use the given 'Location' column, however that also proves problematic as there are 42 different locations.
+
+Here is a map of the permit locations via the GPS coordinates for 2018.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/Screen%20Shot%202018-11-03%20at%2011.48.10.png)
