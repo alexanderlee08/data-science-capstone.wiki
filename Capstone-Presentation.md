@@ -61,8 +61,16 @@ memory usage: 54.6+ MB
 
 Although the numbers look fairly complete for each column, overall the distribution leads to most rows having at least one NaN.  This may be because the types of permit work may not require filling out each column.  The basic permit information, however, is complete, so we can go off that.
 
+For a time series, we also want complete years.  Looking at just a few locations, the distribution of the dates gives complete years for 2013-2017 with 2018 only having the first two months of data.
+
+
+
 Given the number of permits, we can try to use the given 'Location' column, however that also proves problematic as there are 42 different locations.
 
 Here is a map of the permit locations via the GPS coordinates for 2018.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/Screen%20Shot%202018-11-03%20at%2011.48.10.png)
+
+Since 42 locations is too many for us to handle, and we are after general trends, it may make sense to aggregate the neighborhood locations into fewer areas.  I have some cursory knowledge of San Francisco.  I created the areas I split them according to geographic aggregates of the 42 locations.  I ended with 5 areas like so:
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/newplot.png)
