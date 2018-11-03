@@ -69,7 +69,7 @@ Given the number of permits, we can try to use the given 'Location' column, howe
 
 Here is a map of the permit locations via the GPS coordinates for 2018.
 
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/Screen%20Shot%202018-11-03%20at%2011.48.10.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/newplot%20(1).png)
 
 Since 42 locations is too many for us to handle, and we are after general trends, it may make sense to aggregate the neighborhood locations into fewer areas.  I have some cursory knowledge of San Francisco.  I created the areas I split them according to geographic aggregates of the 42 locations.  I ended with 5 areas like so:
 
