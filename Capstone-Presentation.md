@@ -80,6 +80,8 @@ df2['Month'] = df2['Permit Creation Date'].apply(lambda x: x.split('/')[0])
 
 For a time series, we also want complete years.  Looking at just a few locations, the distribution of the dates gives complete years for 2013-2017 with 2018 only having the first two months of data.
 
+Since permits are probably seasonal (following the business and budgeting cycle), having only two months of 2018 doesn't let us have a full year.  So most likely we will ignore 2018.  If we do predictions for validation, we would do them only on 2017.
+
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-1.png)
 
 There is a good size amount of data but it is manageable.  Let's see how we can decide geographically how to understand this permit information.
@@ -207,3 +209,23 @@ What we have left, is to examine the trends in permit creation for each of the a
 
 For a time series analysis we will stick with either ARIMA or Seasonal Arima (SARIMAX).
 
+Although intuitively all areas should show a seasonal (yearly) trend, some areas may be more or less prone to these changes.  The first step, however, is to split the training and validation data.
+
+```python
+t_d = list()
+v_d = list()
+years = [2013, 2014, 2015, 2016, 2017]
+months = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12']
+for i in range(5):
+    train = list()
+    test = list()
+    for year in years:
+        for month in months:
+            temp1 = len(df2[(df2['Area'] == i) & (df2['Year'] ==  str(year)) & (df2['Month'] == str(month))])
+            if (year != 2017):
+                train.append(temp1)
+            else: 
+                test.append(temp1)
+    t_d.append(train)
+    v_d.append(test)
+```
