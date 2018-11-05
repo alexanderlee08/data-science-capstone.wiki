@@ -74,3 +74,28 @@ Here is a map of the permit locations via the GPS coordinates for 2018.
 Since 42 locations is too many for us to handle, and we are after general trends, it may make sense to aggregate the neighborhood locations into fewer areas.  I have some cursory knowledge of San Francisco.  I created the areas I split them according to geographic aggregates of the 42 locations.  I ended with 5 areas like so:
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/newplot.png)
+
+Beyond looking at the 5 areas, two other dimensions for permits might be to examine either the type of permit or the relationship of date completed to date started.
+
+As it turns out, the type of permit is mostly irrelevant since the vast majority (about 90%) of the permits are type 8, "Over the counter alterations" so these are nothing major.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-2.png)
+
+So this doesn't help.
+
+When adding the date of completion, we get a bunch more balanced distribution with slightly more than half the permits not being completed.
+
+incomplete: 101709
+complete: 97191
+
+So this is pretty promising.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-8.png)
+
+When we look at it in terms of a time series, however, the results are less than stellar.  Essentially for each area, we see a trade off between completed and incompleted permits.  As we approach the present, there is a definite trade off between the number completed and the number incompleted.  Intuitively this makes sense.  As we approach the present, it becomes more obvious that there is less time for a permit to be completed.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-3.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-4.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-5.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-6.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-7.png)
