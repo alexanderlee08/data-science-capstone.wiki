@@ -13,6 +13,13 @@ Due to the type of data involved, we will use some minimal geographical data to 
 
 # Data Engineering
 
+The first thing to do is to import the data.  We will also drop some of the largely incomplete columns and then extract the year and month data since that will help us prepare a time series.
+
+```python
+df = pd.read_csv('Google Drive/Python/capstone/Building_Permits.csv')
+df2 = df.drop(['Street Number Suffix', 'Fire Only Permit', 'Unit', 'Unit Suffix', 'Structural Notification', 'Voluntary Soft-Story Retrofit', 'TIDF Compliance', 'Site Permit'], axis=1)
+```
+
 A quick examination of this data reveals how much of the information is missing.
 
 ```python
@@ -61,9 +68,19 @@ memory usage: 54.6+ MB
 
 Although the numbers look fairly complete for each column, overall the distribution leads to most rows having at least one NaN.  This may be because the types of permit work may not require filling out each column.  The basic permit information, however, is complete, so we can go off that.
 
+Let's prepare the initial look at the time series.
+
+```python
+#extracting time info
+df2['Year'] = df2['Permit Creation Date'].apply(lambda x: x.split('/')[2])
+df2['Month'] = df2['Permit Creation Date'].apply(lambda x: x.split('/')[0])
+```
+
 For a time series, we also want complete years.  Looking at just a few locations, the distribution of the dates gives complete years for 2013-2017 with 2018 only having the first two months of data.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-1.png)
+
+There is a good size amount of data but it is manageable.
 
 Given the number of permits, we can try to use the given 'Location' column, however that also proves problematic as there are 42 different locations.
 
@@ -94,8 +111,20 @@ So this is pretty promising.
 
 When we look at it in terms of a time series, however, the results are less than stellar.  Essentially for each area, we see a trade off between completed and incompleted permits.  As we approach the present, there is a definite trade off between the number completed and the number incompleted.  Intuitively this makes sense.  As we approach the present, it becomes more obvious that there is less time for a permit to be completed.
 
+For most of these charts, the trade off happens around 2016.
+
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-3.png)
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-4.png)
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-5.png)
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-6.png)
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-7.png)
+
+When we look at these charts, from the first year 2013, there is an increase in the number of incompleted permits. 
+ Is this a trend or is this due to the closeness of the present?  One year isn't enough to establish a baseline.  So trying to train and predict on whether or not a permit will be completed will not give confident results.
+
+What we have left, is to examine the trends in permit creation for each of the area, since that will tell us where an anticipated change in investment is happening, if there is any.
+
+# Model Construction
+
+For a time series analysis we will stick with either ARIMA or Seasonal Arima (SARIMAX).
+
