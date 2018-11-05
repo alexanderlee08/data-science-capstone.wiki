@@ -70,6 +70,8 @@ Although the numbers look fairly complete for each column, overall the distribut
 
 Let's prepare the initial look at the time series.
 
+## Creating the time series
+
 ```python
 #extracting time info
 df2['Year'] = df2['Permit Creation Date'].apply(lambda x: x.split('/')[2])
@@ -80,7 +82,9 @@ For a time series, we also want complete years.  Looking at just a few locations
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-1.png)
 
-There is a good size amount of data but it is manageable.
+There is a good size amount of data but it is manageable.  Let's see how we can decide geographically how to understand this permit information.
+
+## Creating the geographical categories
 
 Given the number of permits, we can try to use the given 'Location' column, however that also proves problematic as there are 42 different locations.
 
@@ -88,9 +92,84 @@ Here is a map of the permit locations via the GPS coordinates for 2018.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/newplot%20(1).png)
 
-Since 42 locations is too many for us to handle, and we are after general trends, it may make sense to aggregate the neighborhood locations into fewer areas.  I have some cursory knowledge of San Francisco.  I created the areas I split them according to geographic aggregates of the 42 locations.  I ended with 5 areas like so:
+Since 42 locations is too many for us to handle, and we are after general trends, it may make sense to aggregate the neighborhood locations into fewer areas.  I have some cursory knowledge of San Francisco.  I created the areas I split them according to geographic aggregates of the 42 locations.  I ended with 5 areas like so.
+
+```python
+locations = df['Neighborhoods - Analysis Boundaries'].unique()
+
+areas = list()
+areas.append(['North Beach', 'Japantown', 'Treasure Island', 'Western Addition', 'Marina', 'Financial District/South Beach', 'Chinatown', 'Pacific Heights', 'Hayes Valley', 'Nob Hill', 'Russian Hill', 'Tenderloin'])
+areas.append(['Presidio Heights', 'Presidio', 'Outer Richmond', 'Inner Richmond', 'Golden Gate Park', 'Seacliff', 'Lone Mountain/USF'])
+areas.append(['Sunset/Parkside', 'Inner Sunset', 'West of Twin Peaks', 'Lakeshore', 'Oceanview/Merced/Ingleside'])
+areas.append(['Twin Peaks', 'Glen Park', 'South of Market', 'Mission Bay', 'Bernal Heights', 'Mission', 'Noe Valley', 'Castro/Upper Market', 'Haight Ashbury', 'Potrero Hill'])
+areas.append(['McLaren Park', 'Outer Mission', 'Excelsior', 'Portola', 'Bayview Hunters Point', 'Visitacion Valley'])
+
+def area_group(x):
+    for i, area in enumerate(areas):
+        if (x in area):
+            return i
+
+df2['Area'] = df2['Neighborhoods - Analysis Boundaries'].apply(lambda x: area_group(x))
+
+import math
+import plotly.graph_objs as go
+
+def split_lat(x):
+    x = str(x)
+    x = x[1:]
+    x = x[:-1]
+    return x.split(',')[0]
+
+def split_long(x):
+    x = str(x)
+    x = x[1:]
+    x = x[:-1]
+    return x.split(',')[1]
+
+colors = ["#FF0000", "#00FF00", "#0000FF", "#444444", "#CCCC00"]
+
+data = list()
+i = 0
+for i in range(5):
+    df3 = df2[(df2['Year'] == '2018') & (df2['Area'] == i)]
+    loc = df3['Location']
+    neigh = 'area ' + str(i)
+    
+    lat = loc.apply(lambda x: split_lat(x))
+    long = loc.apply(lambda x: split_long(x))
+
+    data.append(go.Scattermapbox(
+                name = neigh,
+                lat= lat,
+                lon= long,
+                mode='markers',
+                marker=dict(
+                    size= 5,
+                    color = colors[i],
+                    opacity = .8,
+                ),
+              ))
+    i += 1
+
+layout = go.Layout(autosize=False,
+                   mapbox= dict(
+                                bearing=0,
+                                pitch=0,
+                                zoom=11,
+                                center= dict(
+                                         lat=37.7648,
+                                         lon=-122.463),
+                               ),
+                    width=1024,
+                    height=640, title = "Permit Layout via group")
+
+fig = dict( data=data, layout=layout )
+py.iplot( fig, filename='sf-permits-coloration-groups' )
+```
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/newplot.png)
+
+## Other considerations for features
 
 Beyond looking at the 5 areas, two other dimensions for permits might be to examine either the type of permit or the relationship of date completed to date started.
 
@@ -109,7 +188,7 @@ So this is pretty promising.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-8.png)
 
-When we look at it in terms of a time series, however, the results are less than stellar.  Essentially for each area, we see a trade off between completed and incompleted permits.  As we approach the present, there is a definite trade off between the number completed and the number incompleted.  Intuitively this makes sense.  As we approach the present, it becomes more obvious that there is less time for a permit to be completed.
+When we look at (in)completion in terms of a time series, however, the results are less than stellar.  Essentially for each area, we see a trade off between completed and incompleted permits.  As we approach the present, there is a definite trade off between the number completed and the number incompleted.  Intuitively this makes sense.  As we approach the present, it becomes more obvious that there is less time for a permit to be completed.
 
 For most of these charts, the trade off happens around 2016.
 
