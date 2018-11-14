@@ -203,29 +203,62 @@ For most of these charts, the trade off happens around 2016.
 When we look at these charts, from the first year 2013, there is an increase in the number of incompleted permits. 
  Is this a trend or is this due to the closeness of the present?  One year isn't enough to establish a baseline.  So trying to train and predict on whether or not a permit will be completed will not give confident results.
 
-What we have left, is to examine the trends in permit creation for each of the area, since that will tell us where an anticipated change in investment is happening, if there is any.
+What we have left as far as problems to examine, are to find trends in permit creation for each of the area, since that will tell us where an anticipated change in investment is happening, if there is any.
 
 # Model Construction
 
 For a time series analysis we will stick with either ARIMA or Seasonal Arima (SARIMAX).
 
-Although intuitively all areas should show a seasonal (yearly) trend, some areas may be more or less prone to these changes.  The first step, however, is to split the training and validation data.
+Although intuitively all areas should show a seasonal (yearly) trend, some areas may be more or less prone to these changes.  
+
+ARIMA or SARIMAX may or may not be appropriate for the data.  The step however, should be to get a baseline.  So the first dataset that we will examine will be the entire set.  Since we want to find areas of development for the purposes of allocating resources (as a city or as a developer/investor) we want to find areas of growth that are higher than other areas.  Examining the entire city will give us a better feel for comparing what is a higher rate of growth.
+
+The first step when examining a time series, beyond looking at the data is to determine if the series is stationary.  Since ARIMA and SARIMAX only work on series that have a relatively consistent mean and deviation as the models work off integrating autocorrelation/differences of the same instance per period with a rolling average.  As is standard practice, there are two methods for determining stationarity.  The first is to do a rolling mean and average and chart the difference.  The second is to run an Augmented Dickey-Fuller test.  An Augmented Dickey-Fuller test is a way of seeing whether or not a trend will be explosive or not; essentially the Augmented Dickey-Fuller test attempts to calculate whether or not there is a unit root to the time series.  If there is, then the time series does not have a trend over time -- meaning that the value of the series is not a function of time.
+
+To run both tests, I have this function.  It is best to put both these tests in a function since I will be running this test often.
 
 ```python
-t_d = list()
-v_d = list()
+def check_stationarity(timeseries):
+    
+    #Determing rolling statistics
+    rolling_mean = pd.DataFrame(timeseries).rolling(window=2,center=False).mean() 
+    rolling_std = pd.DataFrame(timeseries).rolling(window=2,center=False).std()
+
+    #Plot rolling statistics:
+    original = plt.plot(range(len(timeseries)), timeseries, color='blue',label='Original')
+    mean = plt.plot(rolling_mean.index, rolling_mean.values, color='red', label='Rolling Mean')
+    std = plt.plot(rolling_std.index, rolling_std.values, color='black', label = 'Rolling Std')
+    plt.legend(loc='best')
+    plt.title('Rolling Mean & Standard Deviation')
+    plt.show(block=False)
+    
+    #Perform Dickey-Fuller test:
+    print ('Results of Dickey-Fuller Test:')
+    dickey_fuller_test = adfuller(timeseries, autolag='AIC')
+    dfresults = pd.Series(dickey_fuller_test[0:4], index=['Test Statistic','p-value','#Lags Used','Number of Observations Used'])
+    for key,value in dickey_fuller_test[4].items():
+        dfresults['Critical Value (%s)'%key] = value
+    print (dfresults)
+```
+
+Since I may be checking for seasonality, I have decided only to model the complete years.
+
+```python
 years = [2013, 2014, 2015, 2016, 2017]
 months = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12']
-for i in range(5):
-    train = list()
-    test = list()
-    for year in years:
-        for month in months:
-            temp1 = len(df2[(df2['Area'] == i) & (df2['Year'] ==  str(year)) & (df2['Month'] == str(month))])
-            if (year != 2017):
-                train.append(temp1)
-            else: 
-                test.append(temp1)
-    t_d.append(train)
-    v_d.append(test)
+all = list()
+for year in years:
+    for month in months:
+        temp1 = len(df2[(df2['Year'] ==  str(year)) & (df2['Month'] == str(month))])
+        all.append(temp1)
 ```
+
+Checking the stationarity yields the unsurprising result that there is in fact a trend.
+
+```python
+check_stationarity(all)
+```
+
+Here we see that regardless of the different lags used for autoregression, with a p-value greater than .05 the series is not stationary,
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/Screen%20Shot%202018-11-13%20at%2021.49.58.png)
