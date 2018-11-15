@@ -213,6 +213,8 @@ Although intuitively all areas should show a seasonal (yearly) trend, some areas
 
 ARIMA or SARIMAX may or may not be appropriate for the data.  The step however, should be to get a baseline.  So the first dataset that we will examine will be the entire set.  Since we want to find areas of development for the purposes of allocating resources (as a city or as a developer/investor) we want to find areas of growth that are higher than other areas.  Examining the entire city will give us a better feel for comparing what is a higher rate of growth.
 
+## The entire city
+
 The first step when examining a time series, beyond looking at the data is to determine if the series is stationary.  Since ARIMA and SARIMAX only work on series that have a relatively consistent mean and deviation as the models work off integrating autocorrelation/differences of the same instance per period with a rolling average.  As is standard practice, there are two methods for determining stationarity.  The first is to do a rolling mean and average and chart the difference.  The second is to run an Augmented Dickey-Fuller test.  An Augmented Dickey-Fuller test is a way of seeing whether or not a trend will be explosive or not; essentially the Augmented Dickey-Fuller test attempts to calculate whether or not there is a unit root to the time series.  If there is, then the time series does not have a trend over time -- meaning that the value of the series is not a function of time.
 
 To run both tests, I have this function.  It is best to put both these tests in a function since I will be running this test often.
@@ -454,4 +456,48 @@ Predicted Rate = 8.141676, Expected Rate = 8.035603
 Printing Mean Squared Error of Predictions...
 Test MSE: 0.019516
 ```
-This is a pretty low error.
+This is a pretty low error at 2% but let's see if we can't do better in each of the areas.
+
+## Areas
+
+For all the areas, the data is split differently.  This is how I split the dataset into areas:
+
+```python
+timeseries = list()
+years = [2013, 2014, 2015, 2016, 2017]
+months = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12']
+for i in range(5):
+    temp = list()
+    for year in years:
+        for month in months:
+            temp.append(len(df2[(df2['Area'] == i) & (df2['Year'] ==  str(year)) & (df2['Month'] == str(month))]))
+    timeseries.append(temp)
+```
+
+### Area 0 North East
+
+The north east has many tall buildings.  I do not think I need to restate the process with the same details because it is very much like the process above.  When checking the stationarity of the unaltered time series, I get a p-value of 0.799229.  When I take the log, the p-value is 0.795064.  When I take the difference, I find stationarity.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/Screen%20Shot%202018-11-14%20at%2022.11.45.png)
+
+I then run ACF and PACF and get the values of 1 and 1.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-14.png)
+
+Running these values yields a MSE of 0.016922 which is better than the total city.  This makes sense because the same ACF and PACF values of 1 and 1 will have a greater error for the total city if some other areas are not 1 and 1.
+
+This is the prediction with a rolling forecast.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-15.png)
+
+### Area 1 North
+
+This area is mostly residential property between two parks.  The process is essentially the same.  The initial p-value of the stationarity is 0.910256.  After taking the log, the value went to 0.833993.  Taking the difference of the log yielded 0.000008.
+
+The ACF and PACF charts yielded the same values of 1 and 1.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-16.png)
+
+Interestingly, the MSE was slightly greater at 0.029372.
+
+The final rolling prediction looks
