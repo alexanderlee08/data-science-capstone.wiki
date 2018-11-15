@@ -207,7 +207,7 @@ What we have left as far as problems to examine, are to find trends in permit cr
 
 # Model Construction
 
-For a time series analysis we will stick with either ARIMA or Seasonal Arima (SARIMAX).
+For a time series analysis we will stick with either ARIMA or Seasonal Arima (SARIMAX).  Although the pyramid library has an auto-arima function, which we will use, I will attempt to find the values manually, simply to demonstrate my understanding of these relationships.
 
 Although intuitively all areas should show a seasonal (yearly) trend, some areas may be more or less prone to these changes.  
 
@@ -262,3 +262,196 @@ check_stationarity(all)
 Here we see that regardless of the different lags used for autoregression, with a p-value greater than .05 the series is not stationary,
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/Screen%20Shot%202018-11-13%20at%2021.49.58.png)
+
+There are various methods for attempting to deal with stationarity, such as taking the square root or the log.  These methods lower the variance or attempt to remove it in a standardized manner so that the stationarity of a series can be modeled.  Afterwards, the scale is replaced by squaring or exponentation.  The favored method appears to be taking the log since growth often follows an accumulative trend, where more of something can begat even more.
+
+So after I take the log I discover that there is still a lack of stationarity.
+
+```python
+t1_log = np.log(all)
+check_stationarity(t1_log)
+```
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/Screen%20Shot%202018-11-13%20at%2022.07.18.png)
+
+In fact, the p-value appears not to have been altered much.  What is going on?  One way to take a look and see if there are seasons or trends is to decompose the series and then to see if there is a pattern in the graphical data.
+
+```python
+decomposition = seasonal_decompose(t1_log, freq=12)
+
+trend = decomposition.trend
+seasonal = decomposition.seasonal
+residual = decomposition.resid
+
+# Select the most recent weeks 
+
+plt.subplot(411)
+plt.plot(range(len(t1_log)), t1_log, label='Original')
+plt.legend(loc='best')
+plt.subplot(412)
+plt.plot(range(len(t1_log)), trend, label='Trend')
+plt.legend(loc='best')
+plt.subplot(413)
+plt.plot(range(len(t1_log)), seasonal,label='Seasonality')
+plt.legend(loc='best')
+plt.subplot(414)
+plt.plot(range(len(t1_log)), residual, label='Residuals')
+plt.legend(loc='best')
+plt.tight_layout()
+```
+From here you can see that there are some patterns.  To remove the trend and seasonality, I can shift the series by 1.  This is where I subtract the previous value from the current.  This will lead to the first term being NaN (not a number) so I will have to drop this.  This method is one way to see if we can't find a stationarity that we can model.
+
+```pyton
+t1_log_dif = pd.DataFrame(t1_log)- pd.DataFrame(t1_log).shift()
+plt.plot(t1_log_dif.index, t1_log_dif.values)
+plt.ylabel('variance')
+plt.xlabel('time index')
+```
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-9.png)
+
+From this, it looks like the series is now pretty even around the mean (of zero).  So I can run a stationarity test on it.
+
+```python
+check_stationarity(t1_log_dif.iloc[:,0].values)
+```
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/Screen%20Shot%202018-11-13%20at%2022.09.42.png)
+
+Since p-value is less than .05, from here it looks like we've found the stationary core from which to develop our model.
+
+The next step would be to plot the ACF and PACF plots.  Autocorrelation and partial autocorrelation model two separate aspects in the ARIMA model.  Autocorrelation plots the differences between corollary periods, that is the between same time instance but different periods.  Partial autocorrelation plots the moving average.  Both of these can take different lag values.  Since our series doesn't include data that is very deep, as it is only 4 years long, I anticipate that most of the models we will arrive at will have values of either 0, 1 or 2.
+
+I model the shifted log series because that stationarity will allow these plots to show me graphically.  On both graphs, where the value drops to zero, we will have the lag value for each.  Since the drop off will come soon, I only show up to the first 20 values each.
+
+```python
+#ACF and PACF plots
+t1_log_dif.dropna(inplace=True)
+
+lag_auto_corr = acf(t1_log_dif, nlags=20)
+lag_par_auto_corr = pacf(t1_log_dif, method='ols', nlags=20)
+
+#Plot ACF: 
+plt.figure(figsize=(20,5))
+plt.subplot(121) 
+plt.plot(lag_auto_corr)
+plt.axhline(y=0,linestyle='--',color='black')
+plt.axhline(y=-1.96/np.sqrt(len(t1_log_dif)),linestyle='--',color='black')
+plt.axhline(y=1.96/np.sqrt(len(t1_log_dif)),linestyle='--',color='black')
+plt.xticks(range(20))
+plt.title('Autocorrelation Function')
+
+#Plot PACF:
+plt.subplot(122)
+plt.plot(lag_par_auto_corr)
+plt.axhline(y=0,linestyle='--',color='black')
+plt.axhline(y=-1.96/np.sqrt(len(t1_log_dif)),linestyle='--',color='black')
+plt.axhline(y=1.96/np.sqrt(len(t1_log_dif)),linestyle='--',color='black')
+plt.xticks(range(20))
+plt.title('Partial Autocorrelation Function')
+plt.tight_layout()
+```
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-12.png)
+
+Here we see the values are at about 1 for each.  We can check how well the model works by seeing the distribution of the residuals.  To do this, we fit the ARIMA model and then plot the distribution of the residuals.
+
+```python
+model = ARIMA(t1_log, order=(1,1,1))  
+results_ARIMA = model.fit(disp=-1)  
+print(results_ARIMA.summary())
+residuals = DataFrame(results_ARIMA.resid)
+residuals.plot(kind='kde')
+print(residuals.describe())
+
+#results:
+
+                             ARIMA Model Results                              
+==============================================================================
+Dep. Variable:                    D.y   No. Observations:                   59
+Model:                 ARIMA(1, 1, 1)   Log Likelihood                  53.120
+Method:                       css-mle   S.D. of innovations              0.096
+Date:                Tue, 13 Nov 2018   AIC                            -98.240
+Time:                        23:39:25   BIC                            -89.930
+Sample:                             1   HQIC                           -94.996
+                                                                              
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.0033      0.001      2.596      0.012       0.001       0.006
+ar.L1.D.y      0.4584      0.120      3.807      0.000       0.222       0.694
+ma.L1.D.y     -1.0000      0.046    -21.687      0.000      -1.090      -0.910
+                                    Roots                                    
+=============================================================================
+                  Real          Imaginary           Modulus         Frequency
+-----------------------------------------------------------------------------
+AR.1            2.1814           +0.0000j            2.1814            0.0000
+MA.1            1.0000           +0.0000j            1.0000            0.0000
+-----------------------------------------------------------------------------
+               0
+count  59.000000
+mean    0.005528
+std     0.098523
+min    -0.254769
+25%    -0.058614
+50%     0.016272
+75%     0.081088
+max     0.230979
+```
+
+These results look good, with the mean of the residuals very close to zero.  The distribution of the residuals looks pretty normal as well.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-13.png)
+
+Now we can get to forecasting.
+
+Now we can run a rolling forecast on the log values without the shift, since we want to get a prediction of values that can be exponentiated to get us back to the original scale.
+
+A rolling forecast will recreate the ARIMA values based on each new value.
+
+```python
+size = int(len(t1_log) - 12)
+train, test = t1_log[0:size], t1_log[size:len(t1_log)]
+historical = [x for x in train]
+predictions = list()
+
+print('Printing Predicted vs Expected Values...')
+print('\n')
+for t in range(len(test)):
+    model = ARIMA(historical, order=(1,1,1))
+    model_fit = model.fit(disp=-1)
+    output = model_fit.forecast()
+    yhat = output[0]
+    predictions.append(float(yhat))
+    observed = test[t]
+    historical.append(observed)
+    print('Predicted Rate = %f, Expected Rate = %f' % (yhat, observed))
+
+error = mean_squared_error(test, predictions)
+
+print('\n')
+print('Printing Mean Squared Error of Predictions...')
+print('Test MSE: %.6f' % error)
+
+predictions_series = pd.Series(predictions, index = range(len(test)))
+
+#results:
+Printing Predicted vs Expected Values...
+
+Predicted Rate = 8.122504, Expected Rate = 7.854769
+Predicted Rate = 8.004692, Expected Rate = 7.890583
+Predicted Rate = 7.995195, Expected Rate = 8.142354
+Predicted Rate = 8.130230, Expected Rate = 8.018955
+Predicted Rate = 8.073206, Expected Rate = 8.185350
+Predicted Rate = 8.150817, Expected Rate = 8.209580
+Predicted Rate = 8.168397, Expected Rate = 8.135054
+Predicted Rate = 8.137309, Expected Rate = 8.373323
+Predicted Rate = 8.252590, Expected Rate = 8.378850
+Predicted Rate = 8.278266, Expected Rate = 8.218787
+Predicted Rate = 8.202158, Expected Rate = 8.093157
+Predicted Rate = 8.141676, Expected Rate = 8.035603
+
+
+Printing Mean Squared Error of Predictions...
+Test MSE: 0.019516
+```
+This is a pretty low error.
