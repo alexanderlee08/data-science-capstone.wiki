@@ -500,4 +500,8 @@ The ACF and PACF charts yielded the same values of 1 and 1.
 
 Interestingly, the MSE was slightly greater at 0.029372.
 
-The final rolling prediction looks
+The final rolling prediction looks like a better fit, however.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-17.png)
+
+### Area 2
