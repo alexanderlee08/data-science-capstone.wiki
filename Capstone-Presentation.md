@@ -505,3 +505,24 @@ The final rolling prediction looks like a better fit, however.
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-17.png)
 
 ### Area 2
+
+Area 2 is mostly residential.
+
+**Pending**
+
+### Area 3
+
+Area 3 is a mix of many different areas, including some of the hipster areas which around the time of the 2008 crash were very affordable.
+
+The p-value of the unaltered time series with the Augmented Dickey-Fuller test is 0.285075.  The log p-value is 0.229438.  When taking the difference of the log, the p-value is 0.000280.
+
+
+### Area 4 is the outer area of SF, which has many hipster areas that are still in development.
+
+The p-value of the unaltered time series with the Augmented Dickey-Fuller test is 0.096615.  With the log, the value is 0.096517.  With the difference of the log the value is 4.806022e-21.  When taking the ACF and PACF we return to the baseline values of 1 and 1.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download1-9.png)
+
+When running ARIMA with an order of (1,1,1) we get a MSE of 0.031533.
+
+
