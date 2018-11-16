@@ -9,7 +9,7 @@ Building permits can be used to predict future trends for value of property and 
 
 It is beyond the scope of this capstone to examine too deeply into building permits due to the amount of incomplete information in this dataset.  As a result, we will be looking primarily into the number of permits issued and the number of permits completed.
 
-Due to the type of data involved, we will use some minimal geographical data to help segregate the permits.  For the rest of the analysis we will do a time series analysis and see if there isn't any trends that can tell us what is happening the city of San Francisco.
+Due to the type of data involved, we will use some minimal geographical data to help segregate the permits.  For the rest of the analysis we will do a time series analysis and see if there are any trends that can tell us what is happening the city of San Francisco.
 
 # Data Engineering
 
@@ -211,7 +211,7 @@ For a time series analysis we will stick with either ARIMA or Seasonal Arima (SA
 
 Although intuitively all areas should show a seasonal (yearly) trend, some areas may be more or less prone to these changes.  
 
-ARIMA or SARIMAX may or may not be appropriate for the data.  The step however, should be to get a baseline.  So the first dataset that we will examine will be the entire set.  Since we want to find areas of development for the purposes of allocating resources (as a city or as a developer/investor) we want to find areas of growth that are higher than other areas.  Examining the entire city will give us a better feel for comparing what is a higher rate of growth.
+ARIMA or SARIMAX may or may not be appropriate for the data.  This step however, should be to get a baseline.  So the first dataset that we will examine will be the entire set.  Since we want to find areas of development for the purposes of allocating resources (as a city or as a developer/investor) we want to find areas of growth that are higher than other areas.  Examining the entire city will give us a better feel for comparing what is a higher rate of growth.
 
 ## The entire city
 
@@ -526,3 +526,9 @@ The p-value of the unaltered time series with the Augmented Dickey-Fuller test i
 When running ARIMA with an order of (1,1,1) we get a MSE of 0.031533.
 
 
+
+
+decompose per area
+time series dates
+same scale
+story for decompose
