@@ -484,6 +484,46 @@ I then run ACF and PACF and get the values of 1 and 1.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-14.png)
 
+Now I check the residual distribution, just to see if I should proceed with the results.
+
+```python
+                             ARIMA Model Results                              
+==============================================================================
+Dep. Variable:                    D.y   No. Observations:                   59
+Model:                 ARIMA(1, 1, 1)   Log Likelihood                  47.354
+Method:                       css-mle   S.D. of innovations              0.105
+Date:                Fri, 16 Nov 2018   AIC                            -86.708
+Time:                        23:03:14   BIC                            -78.398
+Sample:                             1   HQIC                           -83.464
+                                                                              
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.0033      0.001      2.811      0.007       0.001       0.006
+ar.L1.D.y      0.3452      0.128      2.696      0.009       0.094       0.596
+ma.L1.D.y     -1.0000      0.045    -22.039      0.000      -1.089      -0.911
+                                    Roots                                    
+=============================================================================
+                  Real          Imaginary           Modulus         Frequency
+-----------------------------------------------------------------------------
+AR.1            2.8972           +0.0000j            2.8972            0.0000
+MA.1            1.0000           +0.0000j            1.0000            0.0000
+-----------------------------------------------------------------------------
+               0
+count  59.000000
+mean    0.006851
+std     0.108876
+min    -0.268076
+25%    -0.069424
+50%     0.014784
+75%     0.093702
+max     0.241672
+```
+
+The curve is nicely distributed around zero.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/downlo3ad-9.png)
+
 Running these values yields a MSE of 0.016922 which is better than the total city.  This makes sense because the same ACF and PACF values of 1 and 1 will have a greater error for the total city if some other areas are not 1 and 1.
 
 This is the prediction with a rolling forecast.
@@ -498,6 +538,48 @@ The ACF and PACF charts yielded the same values of 1 and 1.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-16.png)
 
+When checking the distribution of the residuals we get this:
+
+The residuals also display a nice normal curve.
+
+```python
+                             ARIMA Model Results                              
+==============================================================================
+Dep. Variable:                    D.y   No. Observations:                   59
+Model:                 ARIMA(1, 1, 1)   Log Likelihood                  35.513
+Method:                       css-mle   S.D. of innovations              0.129
+Date:                Fri, 16 Nov 2018   AIC                            -63.026
+Time:                        22:59:15   BIC                            -54.715
+Sample:                             1   HQIC                           -59.782
+                                                                              
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.0049      0.002      2.594      0.012       0.001       0.009
+ar.L1.D.y      0.5134      0.118      4.345      0.000       0.282       0.745
+ma.L1.D.y     -1.0000      0.045    -22.372      0.000      -1.088      -0.912
+                                    Roots                                    
+=============================================================================
+                  Real          Imaginary           Modulus         Frequency
+-----------------------------------------------------------------------------
+AR.1            1.9478           +0.0000j            1.9478            0.0000
+MA.1            1.0000           +0.0000j            1.0000            0.0000
+-----------------------------------------------------------------------------
+               0
+count  59.000000
+mean    0.004493
+std     0.133439
+min    -0.279162
+25%    -0.086556
+50%     0.022610
+75%     0.086715
+max     0.313846
+```
+
+The mean is very close to zero.  The graph is a little oddly shaped, but still normal.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/dow3nload-9.png)
+
 Interestingly, the MSE was slightly greater at 0.029372.
 
 The final rolling prediction looks like a better fit, however.
@@ -506,15 +588,69 @@ The final rolling prediction looks like a better fit, however.
 
 ### Area 2
 
-Area 2 is mostly residential.
+Area 2 is mostly residential.  We follow the same process.  The initial p-value of the stationarity 0.000017 indicating that it is stationary.  Thus we do not need to take the log.  However, since we are calculating the error from data that was logged, we should also take the log of this data in order to be able to compare apples to apples.  The log p-value is 0.000029, which is slightly worse.
 
-**Pending**
+Both the log and non-log time series ACF and PACF charts yielded the same values of 2 and 2, which is the maximum values ARIMA can take.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/down2load-9.png)
+
+I get an error when running ARIMA with an order of (2,1,2) however the values of (2,1,1) work.  
+
+A check of the residual yields
+
+```python
+                             ARIMA Model Results                              
+==============================================================================
+Dep. Variable:                    D.y   No. Observations:                   59
+Model:                 ARIMA(2, 1, 1)   Log Likelihood                  34.479
+Method:                       css-mle   S.D. of innovations              0.135
+Date:                Fri, 16 Nov 2018   AIC                            -58.957
+Time:                        22:48:03   BIC                            -48.570
+Sample:                             1   HQIC                           -54.903
+                                                                              
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.0029      0.012      0.242      0.810      -0.021       0.027
+ar.L1.D.y     -1.3806      0.144     -9.576      0.000      -1.663      -1.098
+ar.L2.D.y     -0.4369      0.116     -3.783      0.000      -0.663      -0.211
+ma.L1.D.y      0.9506      0.106      8.968      0.000       0.743       1.158
+                                    Roots                                    
+=============================================================================
+                  Real          Imaginary           Modulus         Frequency
+-----------------------------------------------------------------------------
+AR.1           -1.1246           +0.0000j            1.1246            0.5000
+AR.2           -2.0352           +0.0000j            2.0352            0.5000
+MA.1           -1.0520           +0.0000j            1.0520            0.5000
+-----------------------------------------------------------------------------
+               0
+count  59.000000
+mean   -0.000427
+std     0.135809
+min    -0.275228
+25%    -0.098795
+50%    -0.003541
+75%     0.095249
+max     0.419151
+```
+With a distribution of the residuals being a nice curve.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/downloa2d-9.png)
+
+
+For (2,1,1) I have a MSE: 0.035429 which is not as good as the baseline.
 
 ### Area 3
 
 Area 3 is a mix of many different areas, including some of the hipster areas which around the time of the 2008 crash were very affordable.
 
 The p-value of the unaltered time series with the Augmented Dickey-Fuller test is 0.285075.  The log p-value is 0.229438.  When taking the difference of the log, the p-value is 0.000280.
+
+With ACF and PACF we get values of 2 and 2.
+
+!()[https://github.com/alexanderlee08/data-science-capstone/blob/master/down4load-9.png]
+
+****
 
 
 ### Area 4 is the outer area of SF, which has many hipster areas that are still in development.
@@ -523,7 +659,47 @@ The p-value of the unaltered time series with the Augmented Dickey-Fuller test i
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download1-9.png)
 
-When running ARIMA with an order of (1,1,1) we get a MSE of 0.031533.
+When testing the residuals of ARIMA with an order of (1,1,1) we get
+
+```python
+                             ARIMA Model Results                              
+==============================================================================
+Dep. Variable:                    D.y   No. Observations:                   59
+Model:                 ARIMA(1, 1, 1)   Log Likelihood                  10.126
+Method:                       css-mle   S.D. of innovations              0.197
+Date:                Fri, 16 Nov 2018   AIC                            -12.253
+Time:                        23:28:05   BIC                             -3.942
+Sample:                             1   HQIC                            -9.009
+                                                                              
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.0047      0.002      2.937      0.005       0.002       0.008
+ar.L1.D.y      0.0957      0.131      0.728      0.469      -0.162       0.353
+ma.L1.D.y     -1.0000      0.053    -19.018      0.000      -1.103      -0.897
+                                    Roots                                    
+=============================================================================
+                  Real          Imaginary           Modulus         Frequency
+-----------------------------------------------------------------------------
+AR.1           10.4473           +0.0000j           10.4473            0.0000
+MA.1            1.0000           +0.0000j            1.0000            0.0000
+-----------------------------------------------------------------------------
+               0
+count  59.000000
+mean   -0.004251
+std     0.204980
+min    -0.363486
+25%    -0.153225
+50%     0.006769
+75%     0.099890
+max     0.661433
+```
+
+The distribution looks fairly normal around zero.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-59.png)
+
+When running ARIMA with an order of (1,1,1) we get a MSE of 0.031533 which is worse than the baseline.
 
 
 
