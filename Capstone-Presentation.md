@@ -680,6 +680,8 @@ The p-value of the unaltered time series with the Augmented Dickey-Fuller test i
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download1-9.png)
 
+When we look at the decomposition, there seems to be a little stronger seasonality and a stronger trend, which is perhaps expected since this area is less developed than the other, traditionally being a spill over area.  With all the development money, and the all ways people want to revolutionize urban living, it makes sense that this underdeveloped area would see more development as we approach the present day, as housing prices rose high enough to make this spill over area worth developing.
+
 When testing the residuals of ARIMA with an order of (1,1,1) we get
 
 ```python
