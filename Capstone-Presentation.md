@@ -263,7 +263,7 @@ check_stationarity(all)
 
 Here we see that regardless of the different lags used for autoregression, with a p-value greater than .05 the series is not stationary,
 
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/Screen%20Shot%202018-11-13%20at%2021.49.58.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/downl1oad-9.png)
 
 There are various methods for attempting to deal with stationarity, such as taking the square root or the log.  These methods lower the variance or attempt to remove it in a standardized manner so that the stationarity of a series can be modeled.  Afterwards, the scale is replaced by squaring or exponentation.  The favored method appears to be taking the log since growth often follows an accumulative trend, where more of something can begat even more.
 
@@ -274,7 +274,7 @@ t1_log = np.log(all)
 check_stationarity(t1_log)
 ```
 
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/Screen%20Shot%202018-11-13%20at%2022.07.18.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/s.png)
 
 In fact, the p-value appears not to have been altered much.  What is going on?  One way to take a look and see if there are seasons or trends is to decompose the series and then to see if there is a pattern in the graphical data.
 
@@ -318,7 +318,7 @@ plt.plot(t1_log_dif.index, t1_log_dif.values)
 plt.ylabel('variance')
 plt.xlabel('time index')
 ```
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-9.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/downl2oad-9.png)
 
 From this, it looks like the series is now pretty even around the mean (of zero).  So I can run a stationarity test on it.
 
@@ -326,7 +326,7 @@ From this, it looks like the series is now pretty even around the mean (of zero)
 check_stationarity(t1_log_dif.iloc[:,0].values)
 ```
 
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/Screen%20Shot%202018-11-13%20at%2022.09.42.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/3.png)
 
 Since p-value is less than .05, from here it looks like we've found the stationary core from which to develop our model.
 
@@ -487,7 +487,11 @@ for i in range(5):
 
 The north east has many tall buildings.  I do not think I need to restate the process with the same details because it is very much like the process above.  When checking the stationarity of the unaltered time series, I get a p-value of 0.799229.  When I take the log, the p-value is 0.795064.  When I take the difference, I find stationarity.
 
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/Screen%20Shot%202018-11-14%20at%2022.11.45.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/ds.png)
+
+To take a brief look at the decomposition I notice that there is seasonality but there isn't a steady trend.  I assume that this is mainly because the north east area has established properties, so there isn't that much improvement to be made overall.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/ddd.png)
 
 I then run ACF and PACF and get the values of 1 and 1.
 
@@ -542,6 +546,10 @@ This is the prediction with a rolling forecast.
 ### Area 1 North
 
 This area is mostly residential property between two parks.  The process is essentially the same.  The initial p-value of the stationarity is 0.910256.  After taking the log, the value went to 0.833993.  Taking the difference of the log yielded 0.000008.
+
+For the decomposition there appears to be seasonality but no real trend here either.  As these neighborhoods are established, then most likely there wouldn't be that much movement as people are aging in place and not really moving or changing taste.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/331.png)
 
 The ACF and PACF charts yielded the same values of 1 and 1.
 
@@ -598,6 +606,10 @@ The final rolling prediction looks like a better fit, however.
 ### Area 2
 
 Area 2 is mostly residential.  We follow the same process.  The initial p-value of the stationarity 0.000017 indicating that it is stationary.  Thus we do not need to take the log.  However, since we are calculating the error from data that was logged, we should also take the log of this data in order to be able to compare apples to apples.  The log p-value is 0.000029, which is slightly worse.
+
+Again there is not much seasonality, nor is there much of a trend, as it varies around .1.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/2323.png)
 
 Both the log and non-log time series ACF and PACF charts yielded the same values of 2 and 2, which is the maximum values ARIMA can take.
 
