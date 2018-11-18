@@ -289,19 +289,28 @@ residual = decomposition.resid
 
 plt.subplot(411)
 plt.plot(range(len(t1_log)), t1_log, label='Original')
+plt.xticks(ticks, dates)
 plt.legend(loc='best')
 plt.subplot(412)
 plt.plot(range(len(t1_log)), trend, label='Trend')
+plt.xticks(ticks, dates)
 plt.legend(loc='best')
 plt.subplot(413)
 plt.plot(range(len(t1_log)), seasonal,label='Seasonality')
+plt.xticks(ticks, dates)
 plt.legend(loc='best')
 plt.subplot(414)
 plt.plot(range(len(t1_log)), residual, label='Residuals')
+plt.xticks(ticks, dates)
 plt.legend(loc='best')
 plt.tight_layout()
 ```
-From here you can see that there are some patterns.  To remove the trend and seasonality, I can shift the series by 1.  This is where I subtract the previous value from the current.  This will lead to the first term being NaN (not a number) so I will have to drop this.  This method is one way to see if we can't find a stationarity that we can model.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/do3wnload-9.png)
+
+From here you can see that there are some patterns.  The economy looks very strong, as the trend over these 4 years is that the number of permits pulled seasonally goes up.  There's also a seasonal pattern.
+
+To remove the trend and seasonality, I can shift the series by 1.  This is where I subtract the previous value from the current.  This will lead to the first term being NaN (not a number) so I will have to drop this.  This method is one way to see if we can't find a stationarity that we can model.
 
 ```pyton
 t1_log_dif = pd.DataFrame(t1_log)- pd.DataFrame(t1_log).shift()
