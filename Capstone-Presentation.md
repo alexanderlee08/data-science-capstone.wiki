@@ -667,9 +667,57 @@ Area 3 is a mix of many different areas, including some of the hipster areas whi
 
 The p-value of the unaltered time series with the Augmented Dickey-Fuller test is 0.285075.  The log p-value is 0.229438.  When taking the difference of the log, the p-value is 0.000280.
 
-With ACF and PACF we get values of 2 and 2.
+With ACF and PACF we get values of 2 and 2 as the limit but the actual values we can run with are an order of (2,1,1).
 
-!()[https://github.com/alexanderlee08/data-science-capstone/blob/master/down4load-9.png]
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/down4load-9.png)
+
+We can also examine the time series by decomposing it.  As all the other seasonality and trends then to be fairly small, so we would expect the same from this time series.  Our expectations are borne out, although we see that this hipster area sees fairly steady rise in development.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/down4load-9.png)
+
+When we run ARIMA with an order of (2,1,1) we get an MSE of 0.030873.
+
+When we run an analysis on the residuals it turns out that this capture is also fairly accurate.
+
+```python
+                             ARIMA Model Results                              
+==============================================================================
+Dep. Variable:                    D.y   No. Observations:                   58
+Model:                 ARIMA(2, 1, 1)   Log Likelihood                  48.745
+Method:                       css-mle   S.D. of innovations              0.101
+Date:                Sat, 17 Nov 2018   AIC                            -87.489
+Time:                        22:46:29   BIC                            -77.187
+Sample:                             1   HQIC                           -83.476
+                                                                              
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.0030      0.001      2.651      0.011       0.001       0.005
+ar.L1.D.y      0.4579      0.130      3.518      0.001       0.203       0.713
+ar.L2.D.y     -0.1323      0.130     -1.020      0.312      -0.386       0.122
+ma.L1.D.y     -1.0000      0.050    -20.018      0.000      -1.098      -0.902
+                                    Roots                                    
+=============================================================================
+                  Real          Imaginary           Modulus         Frequency
+-----------------------------------------------------------------------------
+AR.1            1.7308           -2.1364j            2.7496           -0.1416
+AR.2            1.7308           +2.1364j            2.7496            0.1416
+MA.1            1.0000           +0.0000j            1.0000            0.0000
+-----------------------------------------------------------------------------
+               0
+count  48.000000
+mean   -0.004064
+std     0.061816
+min    -0.144153
+25%    -0.052288
+50%     0.006428
+75%     0.039156
+max     0.105301
+```
+
+The mean is close to zero and the distribution of the residuals is fairly normal.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/down444load-9.png)
 
 ****
 
@@ -680,7 +728,9 @@ The p-value of the unaltered time series with the Augmented Dickey-Fuller test i
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download1-9.png)
 
-When we look at the decomposition, there seems to be a little stronger seasonality and a stronger trend, which is perhaps expected since this area is less developed than the other, traditionally being a spill over area.  With all the development money, and the all ways people want to revolutionize urban living, it makes sense that this underdeveloped area would see more development as we approach the present day, as housing prices rose high enough to make this spill over area worth developing.
+When we look at the decomposition, there seems to be a little stronger seasonality and a stronger trend, which is perhaps expected since this area is less developed than the other, traditionally being a spill over area.  With all the development money, and the all ways people want to revolutionize urban living, it makes sense that this underdeveloped area would see more development as we approach the present day, as housing prices rose high enough to make this spill over area worth developing.  Since Area 3 saw development, it makes sense that development would spread further south as the traditionally hip areas get gentrified.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/down55load-9.png)
 
 When testing the residuals of ARIMA with an order of (1,1,1) we get
 
