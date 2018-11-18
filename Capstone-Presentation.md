@@ -308,7 +308,7 @@ plt.tight_layout()
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/do3wnload-9.png)
 
-From here you can see that there are some patterns.  The economy looks very strong, as the trend over these 4 years is that the number of permits pulled seasonally goes up.  There's also a seasonal pattern.
+From here you can see that there are some patterns, although it is weak.  The economy looks steady, as the trend over these 4 years is that the number of permits pulled seasonally goes up (but not by much, at a difference of .1).  There's also a trend but that is also weak as it varies around .1-.2.
 
 To remove the trend and seasonality, I can shift the series by 1.  This is where I subtract the previous value from the current.  This will lead to the first term being NaN (not a number) so I will have to drop this.  This method is one way to see if we can't find a stationarity that we can model.
 
@@ -489,7 +489,7 @@ The north east has many tall buildings.  I do not think I need to restate the pr
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/ds.png)
 
-To take a brief look at the decomposition I notice that there is seasonality but there isn't a steady trend.  I assume that this is mainly because the north east area has established properties, so there isn't that much improvement to be made overall.
+To take a brief look at the decomposition I notice that there is weak seasonality but there isn't a steady trend.  I assume that this is mainly because the north east area has established properties, so there isn't that much improvement to be made overall.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/ddd.png)
 
