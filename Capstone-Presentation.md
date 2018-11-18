@@ -673,7 +673,7 @@ With ACF and PACF we get values of 2 and 2 as the limit but the actual values we
 
 We can also examine the time series by decomposing it.  As all the other seasonality and trends then to be fairly small, so we would expect the same from this time series.  Our expectations are borne out, although we see that this hipster area sees fairly steady rise in development.
 
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/down4load-9.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/ww.png)
 
 When we run ARIMA with an order of (2,1,1) we get an MSE of 0.030873.
 
