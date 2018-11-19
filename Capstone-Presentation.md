@@ -599,13 +599,13 @@ max     0.313846
 
 The mean is very close to zero.  The graph is a little oddly shaped, but still normal.
 
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/33.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/3332.png)
 
 Interestingly, the MSE was slightly greater at 0.029372.
 
 The final rolling prediction looks like a better fit, however.
 
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-17.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/33.png)
 
 ### Area 2
 
@@ -790,7 +790,4 @@ When running the rolling forecast, we have a difference in when the peak is pres
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/55download-10.png)
 
-decompose per area
-time series dates
-same scale
-story for decompose
+# Data Analysis
