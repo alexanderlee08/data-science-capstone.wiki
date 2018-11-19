@@ -545,7 +545,7 @@ Running these values yields a MSE of 0.016922 which is better than the total cit
 
 This is the prediction with a rolling forecast.  The rolling forecast and the expected are within the confidence interval, so that's excellent.  There is a shift in the expected rise late 2017 happening sooner, but it is still within the expected range.
 
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/downlo22ad-10.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/2321.png)
 
 ### Area 1 North
 
@@ -727,6 +727,10 @@ The mean is close to zero and the distribution of the residuals is fairly normal
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/down444load-9.png)
 
+Forecasting presents us with the overall trend although the peaks are not aligned where they should be.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/tt.png)
+
 ****
 
 
@@ -782,8 +786,9 @@ The distribution looks fairly normal around zero.
 
 When running ARIMA with an order of (1,1,1) we get a MSE of 0.031533 which is worse than the baseline.
 
+When running the rolling forecast, we have a difference in when the peak is presented around June of 2017.
 
-
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/fgg.png)
 
 decompose per area
 time series dates
