@@ -465,7 +465,11 @@ Predicted Rate = 8.141676, Expected Rate = 8.035603
 Printing Mean Squared Error of Predictions...
 Test MSE: 0.019516
 ```
-This is a pretty low error at 2% but let's see if we can't do better in each of the areas.
+This is a pretty low error at 2% but let's see if we can't do better in each of the areas.  From the graph, the area that is in grey is the area with a 95% confidence interval.  Most of the predictions are within the area, but there is a deviation in the summer of 2017 that happened before it was predicted to happen.  Other than that, the graph looks accurate.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/222.png)
+
+Let's see if we can't beat this prediction based on some of the geographical localizations.
 
 ## Areas
 
@@ -539,9 +543,9 @@ The curve is nicely distributed around zero.
 
 Running these values yields a MSE of 0.016922 which is better than the total city.  This makes sense because the same ACF and PACF values of 1 and 1 will have a greater error for the total city if some other areas are not 1 and 1.
 
-This is the prediction with a rolling forecast.
+This is the prediction with a rolling forecast.  The rolling forecast and the expected are within the confidence interval, so that's excellent.  There is a shift in the expected rise late 2017 happening sooner, but it is still within the expected range.
 
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-15.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/downlo22ad-10.png)
 
 ### Area 1 North
 
@@ -595,7 +599,7 @@ max     0.313846
 
 The mean is very close to zero.  The graph is a little oddly shaped, but still normal.
 
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/dow3nload-9.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/33.png)
 
 Interestingly, the MSE was slightly greater at 0.029372.
 
@@ -658,8 +662,12 @@ With a distribution of the residuals being a nice curve.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/downloa2d-9.png)
 
-
 For (2,1,1) I have a MSE: 0.035429 which is not as good as the baseline.
+
+The prediction is also a little off, as it predicts the peak after the peak happens in 2017.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/downlo4ad-10.png)
+
 
 ### Area 3
 
