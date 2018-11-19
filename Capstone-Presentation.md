@@ -788,7 +788,7 @@ When running ARIMA with an order of (1,1,1) we get a MSE of 0.031533 which is wo
 
 When running the rolling forecast, we have a difference in when the peak is presented around June of 2017.
 
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/fgg.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/55download-10.png)
 
 decompose per area
 time series dates
