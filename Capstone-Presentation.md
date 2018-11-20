@@ -792,6 +792,10 @@ When running the rolling forecast, we have a difference in when the peak is pres
 
 # Data Analysis
 
-Only Area 0 has a lower MSE than the total SF permit area.
+Only Area 0 has a lower MSE than the total SF permit area.  The horizontal line is the mean square error of the entire city.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/down-10.png)
 
 The overall trend is only a slight increase, which isn't too surprising since the overall permit creation number was only trending up slightly.  As expected, Area 3 and Area 4 has the greatest upward trend, making up most of the increase.  Area 4 in particular, despite being one of the slimmer areas has one of the larger number of permits as it is an area deep in development.
+
+Given that the mean of the residuals are all around zero, we can be satisfied that with our limited data (4 years total, with only 3 years to train), our models are actually fairing pretty accurately.
