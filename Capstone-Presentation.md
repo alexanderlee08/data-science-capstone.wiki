@@ -790,12 +790,16 @@ When running the rolling forecast, we have a difference in when the peak is pres
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/55download-10.png)
 
-# Data Analysis
+# Data Analysis and Conclusion
 
 Only Area 0 has a lower MSE than the total SF permit area.  The horizontal line is the mean square error of the entire city.
 
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/down-10.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/1221.png)
 
 The overall trend is only a slight increase, which isn't too surprising since the overall permit creation number was only trending up slightly.  As expected, Area 3 and Area 4 has the greatest upward trend, making up most of the increase.  Area 4 in particular, despite being one of the slimmer areas has one of the larger number of permits as it is an area deep in development.
 
-Given that the mean of the residuals are all around zero, we can be satisfied that with our limited data (4 years total, with only 3 years to train), our models are actually fairing pretty accurately.
+Given that the mean of the residuals are all around zero, we can be satisfied that with our limited data (4 years total, with only 3 years to train), our models are actually fairing pretty accurately.  From the MSE and the residual mean, it appears that Area 0 has the both the most accuracy and the greatest bias, but even then the bias is pretty close to zero and the MSE of the other Areas is still under 0.05.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/dowad-10.png)
+
+From this, we can see that Area 4, the most underdeveloped and southmost area of SF is worth investing and developing in.  It is also the area that will need the most staffing and attention from the city, assuming that trends continue in the future.
