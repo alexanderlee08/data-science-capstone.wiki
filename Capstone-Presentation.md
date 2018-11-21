@@ -803,3 +803,24 @@ Given that the mean of the residuals are all around zero, we can be satisfied th
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/dowad-10.png)
 
 From this, we can see that Area 4, the most underdeveloped and southmost area of SF is worth investing and developing in.  It is also the area that will need the most staffing and attention from the city, assuming that trends continue in the future.
+
+# Other Considerations
+There are other considerations for finding better results.
+
+1. We could use SARIMAX, the seasonal version of ARIMA.  The seasonal value in none of the Areas was very high, so I did not consider it.
+
+2. We could use pyramind's algorithm auto_arima with a wide variety of variables.  I chose not to do this because I wanted to demonstrate my understanding of the basic time series analysis.  I also wanted to show off how I could learn a complex topic fairly quickly.
+2.1 We could also use MSE instead of AIC in order to see if minimizing MSE could give us better predictions.
+
+3. We could split the area into any number of ways, including:
+3.1 ...using forms of clustering in order to attempt to understand relationships for each permit.  
+3.2 ...charting the times in which permits were opened, and group areas that generally open permits together.
+3.3 ...getting a baseline for permits open for all areas at all times and then -- subtract that baseline from the entire dataset and see if there are any patterns -- see if per area there was some relationship
+3.4 Run ARIMA or SARIMAX on each neighborhood as named by the dataset and then create a heat map for which areas tend to open faster... we could then see if there was a natural grouping that way.
+
+4. Since time series is dependent on the period with autocorrelation, we could use a Fourier transform in order to align the periods.  When we do that, we could describe the time series as a compression of many Fourier transformations.  We could then use that to make predictions (per area).
+4.1 We could combine Fourier transform for neighborhoods in order to group the areas.
+
+Grouping the areas by their trends, could give us a better idea of where to invest our dollars, if we were an investor or a city official trying to staff the city.
+
+These are just a few other considerations for how to add to this study.  This concludes my presentation.
