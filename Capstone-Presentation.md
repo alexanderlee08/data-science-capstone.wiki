@@ -514,9 +514,23 @@ for i in range(5):
 
 ### Area 0 North East
 
-The north east has many tall buildings.  I do not think I need to restate the process with the same details because it is very much like the process above.  When checking the stationarity of the unaltered time series, I get a p-value of 0.799229.  When I take the log, the p-value is 0.795064.  When I take the difference, I find stationarity.
+The north east has many tall buildings.  I do not think I need to restate the process with the same details because it is very much like the process above.  Here is the initial rolling mean and std:
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/2231.png)
+
+When checking the stationarity of the unaltered time series, I get a p-value of 0.799229.  When I take the log, the p-value is 0.795064.  When I take the difference, I find stationarity.  This is the Dickey-Fuller test for the logged difference. 
+
+```python
+Results of Dickey-Fuller Test:
+Test Statistic                -6.219267e+00
+p-value                        5.271992e-08
+#Lags Used                     1.000000e+01
+Number of Observations Used    4.800000e+01
+Critical Value (1%)           -3.574589e+00
+Critical Value (5%)           -2.923954e+00
+Critical Value (10%)          -2.600039e+00
+dtype: float64
+```
 
 To take a brief look at the decomposition I notice that there is weak seasonality but there isn't a steady trend.  I assume that this is mainly because the north east area has established properties, so there isn't that much improvement to be made overall.
 
@@ -572,9 +586,45 @@ This is the prediction with a rolling forecast.  The rolling forecast and the ex
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/2321.png)
 
+```python
+Printing Predicted vs Expected Values...
+
+Predicted Rate = 7.136435, Expected Rate = 6.871091
+Predicted Rate = 7.060124, Expected Rate = 6.919684
+Predicted Rate = 7.049540, Expected Rate = 7.085064
+Predicted Rate = 7.106692, Expected Rate = 7.013016
+Predicted Rate = 7.080472, Expected Rate = 7.210080
+Predicted Rate = 7.149662, Expected Rate = 7.210818
+Predicted Rate = 7.158368, Expected Rate = 7.131699
+Predicted Rate = 7.135289, Expected Rate = 7.313887
+Predicted Rate = 7.203028, Expected Rate = 7.313220
+Predicted Rate = 7.218713, Expected Rate = 7.237778
+Predicted Rate = 7.198597, Expected Rate = 7.126891
+Predicted Rate = 7.160179, Expected Rate = 6.981006
+
+Printing Mean Squared Error of Predictions...
+Test MSE: 0.016922
+```
+
 ### Area 1 North
 
-This area is mostly residential property between two parks.  The process is essentially the same.  The initial p-value of the stationarity is 0.910256.  After taking the log, the value went to 0.833993.  Taking the difference of the log yielded 0.000008.
+This area is mostly residential property between two parks.  The process is essentially the same.  Here is the initial rolling mean and std.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/4321.png)
+
+The initial p-value of the stationarity is 0.910256.  After taking the log, the value went to 0.833993.  Taking the difference of the log yielded 0.000008.
+
+```python
+Results of Dickey-Fuller Test:
+Test Statistic                 -5.219304
+p-value                         0.000008
+#Lags Used                     10.000000
+Number of Observations Used    48.000000
+Critical Value (1%)            -3.574589
+Critical Value (5%)            -2.923954
+Critical Value (10%)           -2.600039
+dtype: float64
+```
 
 For the decomposition there appears to be seasonality but no real trend here either.  As these neighborhoods are established, then most likely there wouldn't be that much movement as people are aging in place and not really moving or changing taste.
 
@@ -626,6 +676,26 @@ The mean is very close to zero.  The graph is a little oddly shaped, but still n
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/3332.png)
 
+```python
+Printing Predicted vs Expected Values...
+
+Predicted Rate = 5.879186, Expected Rate = 5.602119
+Predicted Rate = 5.746054, Expected Rate = 5.707110
+Predicted Rate = 5.786683, Expected Rate = 5.888878
+Predicted Rate = 5.877323, Expected Rate = 5.905362
+Predicted Rate = 5.890026, Expected Rate = 5.996452
+Predicted Rate = 5.939678, Expected Rate = 5.983936
+Predicted Rate = 5.941066, Expected Rate = 5.976351
+Predicted Rate = 5.942858, Expected Rate = 6.182085
+Predicted Rate = 6.058170, Expected Rate = 6.378426
+Predicted Rate = 6.212245, Expected Rate = 6.073045
+Predicted Rate = 6.035730, Expected Rate = 5.877736
+Predicted Rate = 5.930760, Expected Rate = 5.720312
+
+Printing Mean Squared Error of Predictions...
+Test MSE: 0.029372
+```
+
 Interestingly, the MSE was slightly greater at 0.029372.
 
 The final rolling prediction looks like a better fit, however.
@@ -634,7 +704,35 @@ The final rolling prediction looks like a better fit, however.
 
 ### Area 2
 
-Area 2 is mostly residential.  We follow the same process.  The initial p-value of the stationarity 0.000017 indicating that it is stationary.  Thus we do not need to take the log.  However, since we are calculating the error from data that was logged, we should also take the log of this data in order to be able to compare apples to apples.  The log p-value is 0.000029, which is slightly worse.
+Area 2 is mostly residential.  We follow the same process.  The initial p-value of the stationarity 0.000017 indicating that it is stationary.  Here is the initial rolling mean and std with the initial Dickey-Filler result.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/23412.png)
+
+```python
+Results of Dickey-Fuller Test:
+Test Statistic                 -5.063911
+p-value                         0.000017
+#Lags Used                      0.000000
+Number of Observations Used    59.000000
+Critical Value (1%)            -3.546395
+Critical Value (5%)            -2.911939
+Critical Value (10%)           -2.593652
+dtype: float64
+```
+
+Thus we do not need to take the log.  However, since we are calculating the error from data that was logged, we should also take the log of this data in order to be able to compare apples to apples.  The log p-value is 0.000029, which is slightly worse.  Here is the log values of the Dickey-Fuller test.
+
+```python
+Results of Dickey-Fuller Test:
+Test Statistic                 -4.943742
+p-value                         0.000029
+#Lags Used                      0.000000
+Number of Observations Used    59.000000
+Critical Value (1%)            -3.546395
+Critical Value (5%)            -2.911939
+Critical Value (10%)           -2.593652
+dtype: float64
+```
 
 Again there is not much seasonality, nor is there much of a trend, as it varies around .1.
 
@@ -693,12 +791,47 @@ The prediction is also a little off, as it predicts the peak after the peak happ
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/downlo4ad-10.png)
 
+```python
+Printing Predicted vs Expected Values...
+
+Predicted Rate = 6.067694, Expected Rate = 5.948035
+Predicted Rate = 5.963358, Expected Rate = 5.831882
+Predicted Rate = 5.853048, Expected Rate = 6.297109
+Predicted Rate = 6.218114, Expected Rate = 5.983936
+Predicted Rate = 6.126604, Expected Rate = 6.284134
+Predicted Rate = 6.117353, Expected Rate = 6.297109
+Predicted Rate = 6.334839, Expected Rate = 6.192362
+Predicted Rate = 6.215359, Expected Rate = 6.393591
+Predicted Rate = 6.271412, Expected Rate = 6.276643
+Predicted Rate = 6.277287, Expected Rate = 6.274762
+Predicted Rate = 6.256324, Expected Rate = 6.086775
+Predicted Rate = 6.190705, Expected Rate = 6.131226
+
+Printing Mean Squared Error of Predictions...
+Test MSE: 0.035429
+```
 
 ### Area 3
 
 Area 3 is a mix of many different areas, including some of the hipster areas which around the time of the 2008 crash were very affordable.
 
 The p-value of the unaltered time series with the Augmented Dickey-Fuller test is 0.285075.  The log p-value is 0.229438.  When taking the difference of the log, the p-value is 0.000280.
+
+Here is the initial rolling mean and std and then the final results of the Dickey-Fuller test.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/6776.png)
+
+```python
+Results of Dickey-Fuller Test:
+Test Statistic                 -4.414321
+p-value                         0.000280
+#Lags Used                      0.000000
+Number of Observations Used    47.000000
+Critical Value (1%)            -3.577848
+Critical Value (5%)            -2.925338
+Critical Value (10%)           -2.600774
+dtype: float64
+```
 
 With ACF and PACF we get values of 2 and 2 as the limit but the actual values we can run with are an order of (2,1,1).
 
@@ -756,12 +889,50 @@ Forecasting presents us with the overall trend although the peaks are not aligne
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/tt.png)
 
+```python
+Printing Predicted vs Expected Values...
+
+Predicted Rate = 6.948332, Expected Rate = 6.654153
+Predicted Rate = 6.808806, Expected Rate = 6.731018
+Predicted Rate = 6.849834, Expected Rate = 6.994850
+Predicted Rate = 6.999542, Expected Rate = 6.824374
+Predicted Rate = 6.875801, Expected Rate = 6.941190
+Predicted Rate = 6.941384, Expected Rate = 6.990257
+Predicted Rate = 6.958320, Expected Rate = 6.914731
+Predicted Rate = 6.922683, Expected Rate = 7.270313
+Predicted Rate = 7.184209, Expected Rate = 7.270313
+Predicted Rate = 7.166350, Expected Rate = 6.983790
+Predicted Rate = 7.121906, Expected Rate = 6.918695
+Predicted Rate = 6.955440, Expected Rate = 6.834109
+
+Printing Mean Squared Error of Predictions...
+Test MSE: 0.030873
+```
+
 ****
 
 
 ### Area 4 is the outer area of SF, which has many hipster areas that are still in development.
 
-The p-value of the unaltered time series with the Augmented Dickey-Fuller test is 0.096615.  With the log, the value is 0.096517.  With the difference of the log the value is 4.806022e-21.  When taking the ACF and PACF we return to the baseline values of 1 and 1.
+The p-value of the unaltered time series with the Augmented Dickey-Fuller test is 0.096615.  This is the initial rolling mean and std.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/9981.png)
+
+With the log, the value is 0.096517.  With the difference of the log the value is 4.806022e-21.  
+
+```python
+Results of Dickey-Fuller Test:
+Test Statistic                -1.148826e+01
+p-value                        4.806022e-21
+#Lags Used                     1.000000e+00
+Number of Observations Used    5.700000e+01
+Critical Value (1%)           -3.550670e+00
+Critical Value (5%)           -2.913766e+00
+Critical Value (10%)          -2.594624e+00
+dtype: float64
+```
+
+When taking the ACF and PACF we return to the baseline values of 1 and 1.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download1-9.png)
 
@@ -814,6 +985,26 @@ When running ARIMA with an order of (1,1,1) we get a MSE of 0.031533 which is wo
 When running the rolling forecast, we have a difference in when the peak is presented around June of 2017.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/55download-10.png)
+
+```python
+Printing Predicted vs Expected Values...
+
+Predicted Rate = 5.469841, Expected Rate = 5.129899
+Predicted Rate = 5.434817, Expected Rate = 5.075174
+Predicted Rate = 5.387262, Expected Rate = 5.402677
+Predicted Rate = 5.421213, Expected Rate = 5.420535
+Predicted Rate = 5.426836, Expected Rate = 5.455321
+Predicted Rate = 5.435504, Expected Rate = 5.537334
+Predicted Rate = 5.453787, Expected Rate = 5.493061
+Predicted Rate = 5.456771, Expected Rate = 5.634790
+Predicted Rate = 5.486359, Expected Rate = 5.556828
+Predicted Rate = 5.488959, Expected Rate = 5.472271
+Predicted Rate = 5.483731, Expected Rate = 5.298317
+Predicted Rate = 5.458323, Expected Rate = 5.680173
+
+Printing Mean Squared Error of Predictions...
+Test MSE: 0.031533
+```
 
 # Data Analysis and Conclusion
 
