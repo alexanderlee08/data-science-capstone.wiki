@@ -11,7 +11,66 @@ It is beyond the scope of this capstone to examine too deeply into building perm
 
 Due to the type of data involved, we will use some minimal geographical data to help segregate the permits.  For the rest of the analysis we will do a time series analysis and see if there are any trends that can tell us what is happening the city of San Francisco.
 
-# Data Engineering
+# Dataset Exploration and Preprocessing
+
+Be we dive into creating time series for permit creation with ARIMA, there are a variety of directions we can go.
+
+# Considerations of Method
+Here is a list of considerations for finding better results.  We will not be pursuing these as each of these will take more time than is necessary for this project.
+
+1. We could use SARIMAX, the seasonal version of ARIMA.  The seasonal value in none of the Areas was very high, so I did not consider it.
+
+2. We could use pyramind's algorithm auto_arima with a wide variety of variables.  I chose not to do this because I wanted to demonstrate my understanding of the basic time series analysis.  I also wanted to show off how I could learn a complex topic fairly quickly.
+2.1 We could also use MSE instead of AIC in order to see if minimizing MSE could give us better predictions.
+
+3. We could split the area into any number of ways, including:
+3.1 ...using forms of clustering in order to attempt to understand relationships for each permit.  
+3.2 ...charting the times in which permits were opened, and group areas that generally open permits together.
+3.3 ...getting a baseline for permits open for all areas at all times and then -- subtract that baseline from the entire dataset and see if there are any patterns -- see if per area there was some relationship
+3.4 Run ARIMA or SARIMAX on each neighborhood as named by the dataset and then create a heat map for which areas tend to open faster... we could then see if there was a natural grouping that way.
+
+4. Since time series is dependent on the period with autocorrelation, we could use a Fourier transform in order to align the periods.  When we do that, we could describe the time series as a compression of many Fourier transformations.  We could then use that to make predictions (per area).
+4.1 We could combine Fourier transform for neighborhoods in order to group the areas.
+
+5. We could also use XGBoost to predict results for a timeseries.
+
+Grouping the areas by their trends, could give us a better idea of where to invest our dollars, if we were an investor or a city official trying to staff the city.
+
+These are just a few other considerations for how to add to this study.
+
+## Considerations for features
+
+Beyond looking at the 5 areas, two other dimensions for permits might be to examine either the type of permit or the relationship of date completed to date started.
+
+As it turns out, the type of permit is mostly irrelevant since the vast majority (about 90%) of the permits are type 8, "Over the counter alterations" so these are nothing major.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-2.png)
+
+So this doesn't help.
+
+When adding the date of completion, we get a bunch more balanced distribution with slightly more than half the permits not being completed.
+
+incomplete: 101709
+complete: 97191
+
+So this is pretty promising.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-8.png)
+
+When we look at (in)completion in terms of a time series, however, the results are less than stellar.  Essentially for each area, we see a trade off between completed and incompleted permits.  As we approach the present, there is a definite trade off between the number completed and the number incompleted.  Intuitively this makes sense.  As we approach the present, it becomes more obvious that there is less time for a permit to be completed.
+
+The trade off happens around mid-2015.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download.png)
+
+When we look at this chart, from the first year 2013, there is an increase in the number of incompleted permits. 
+ Is this a trend or is this due to the closeness of the present?  One year isn't enough to establish a baseline.  So trying to train and predict on whether or not a permit will be completed will not give confident results.
+
+What we have left as far as problems to examine, are to find trends in permit creation for each of the area, since that will tell us where an anticipated change in investment is happening, if there is any.
+
+So let's stick with the basic permit info.
+
+## Data Engineering
 
 The first thing to do is to import the data.  We will also drop some of the largely incomplete columns and then extract the year and month data since that will help us prepare a time series.
 
@@ -170,40 +229,6 @@ py.iplot( fig, filename='sf-permits-coloration-groups' )
 ```
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/newplot.png)
-
-## Other considerations for features
-
-Beyond looking at the 5 areas, two other dimensions for permits might be to examine either the type of permit or the relationship of date completed to date started.
-
-As it turns out, the type of permit is mostly irrelevant since the vast majority (about 90%) of the permits are type 8, "Over the counter alterations" so these are nothing major.
-
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-2.png)
-
-So this doesn't help.
-
-When adding the date of completion, we get a bunch more balanced distribution with slightly more than half the permits not being completed.
-
-incomplete: 101709
-complete: 97191
-
-So this is pretty promising.
-
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-8.png)
-
-When we look at (in)completion in terms of a time series, however, the results are less than stellar.  Essentially for each area, we see a trade off between completed and incompleted permits.  As we approach the present, there is a definite trade off between the number completed and the number incompleted.  Intuitively this makes sense.  As we approach the present, it becomes more obvious that there is less time for a permit to be completed.
-
-For most of these charts, the trade off happens around 2016.
-
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-3.png)
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-4.png)
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-5.png)
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-6.png)
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-7.png)
-
-When we look at these charts, from the first year 2013, there is an increase in the number of incompleted permits. 
- Is this a trend or is this due to the closeness of the present?  One year isn't enough to establish a baseline.  So trying to train and predict on whether or not a permit will be completed will not give confident results.
-
-What we have left as far as problems to examine, are to find trends in permit creation for each of the area, since that will tell us where an anticipated change in investment is happening, if there is any.
 
 # Model Construction
 
@@ -804,23 +829,4 @@ Given that the mean of the residuals are all around zero, we can be satisfied th
 
 From this, we can see that Area 4, the most underdeveloped and southmost area of SF is worth investing and developing in.  It is also the area that will need the most staffing and attention from the city, assuming that trends continue in the future.
 
-# Other Considerations
-There are other considerations for finding better results.
-
-1. We could use SARIMAX, the seasonal version of ARIMA.  The seasonal value in none of the Areas was very high, so I did not consider it.
-
-2. We could use pyramind's algorithm auto_arima with a wide variety of variables.  I chose not to do this because I wanted to demonstrate my understanding of the basic time series analysis.  I also wanted to show off how I could learn a complex topic fairly quickly.
-2.1 We could also use MSE instead of AIC in order to see if minimizing MSE could give us better predictions.
-
-3. We could split the area into any number of ways, including:
-3.1 ...using forms of clustering in order to attempt to understand relationships for each permit.  
-3.2 ...charting the times in which permits were opened, and group areas that generally open permits together.
-3.3 ...getting a baseline for permits open for all areas at all times and then -- subtract that baseline from the entire dataset and see if there are any patterns -- see if per area there was some relationship
-3.4 Run ARIMA or SARIMAX on each neighborhood as named by the dataset and then create a heat map for which areas tend to open faster... we could then see if there was a natural grouping that way.
-
-4. Since time series is dependent on the period with autocorrelation, we could use a Fourier transform in order to align the periods.  When we do that, we could describe the time series as a compression of many Fourier transformations.  We could then use that to make predictions (per area).
-4.1 We could combine Fourier transform for neighborhoods in order to group the areas.
-
-Grouping the areas by their trends, could give us a better idea of where to invest our dollars, if we were an investor or a city official trying to staff the city.
-
-These are just a few other considerations for how to add to this study.  This concludes my presentation.
+This concludes my presentation.
