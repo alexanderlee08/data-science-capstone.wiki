@@ -516,7 +516,7 @@ for i in range(5):
 
 The north east has many tall buildings.  I do not think I need to restate the process with the same details because it is very much like the process above.  When checking the stationarity of the unaltered time series, I get a p-value of 0.799229.  When I take the log, the p-value is 0.795064.  When I take the difference, I find stationarity.
 
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/ds.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/2231.png)
 
 To take a brief look at the decomposition I notice that there is weak seasonality but there isn't a steady trend.  I assume that this is mainly because the north east area has established properties, so there isn't that much improvement to be made overall.
 
