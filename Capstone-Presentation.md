@@ -15,7 +15,7 @@ Due to the type of data involved, we will use some minimal geographical data to 
 
 Be we dive into creating time series for permit creation with ARIMA, there are a variety of directions we can go.
 
-# Considerations of Method
+## Considerations of Method
 Here is a list of considerations for finding better results.  We will not be pursuing these as each of these will take more time than is necessary for this project.
 
 1. We could use SARIMAX, the seasonal version of ARIMA.  The seasonal value in none of the Areas was very high, so I did not consider it.
