@@ -34,9 +34,9 @@ Here is a list of considerations for finding better results.  We will not be pur
 
 3.4 ...running ARIMA or SARIMAX on each neighborhood as named by the dataset and then create a heat map for which areas tend to open faster.  This would allow for a graphical representation of clustering.
 
-4. Since time series is dependent on the period with autocorrelation, we could use a Fourier transform in order to align the periods.  When we do that, we could describe the time series as a compression of many Fourier transformations.  We could then use that to make predictions (per area).
+4. Since time series is dependent on the period with autocorrelation, we could use a Fourier transform in order to align the periods.  When we do that, we could describe the time series as a compression of many Fourier transformations.  We could then use those Fourier transformations to make predictions (per area).
 
-4.1. We could combine Fourier transform for neighborhoods in order to group the areas.
+4.1. We could combine Fourier transform for neighborhoods with similar patterns in order to group the areas.
 
 5. We could also use XGBoost to predict results for a timeseries.
 
@@ -63,16 +63,16 @@ So this is pretty promising.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-8.png)
 
-When we look at (in)completion in terms of a time series, however, the results are less than stellar.  Essentially for each area, we see a trade off between completed and incompleted permits.  As we approach the present, there is a definite trade off between the number completed and the number incompleted.  Intuitively this makes sense.  As we approach the present, it becomes more obvious that there is less time for a permit to be completed.
+When we look at (in)completion in terms of a time series, however, the results are less than stellar.  Essentially for each area, we see a tradeoff between completed and incompleted permits.  As we approach the present, there is a definite tradeoff between the number completed and the number incompleted.  Intuitively this makes sense.  As we approach the present, it becomes more obvious that there is less time for a permit to be completed.
 
-The trade off happens around mid-2015.
+The tradeoff happens around mid-2015.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/area.png)
 
-When we look at this chart, from the first year 2013, there is an increase in the number of incompleted permits. 
- Is this a trend or is this due to the closeness of the present?  One year isn't enough to establish a baseline.  So trying to train and predict on whether or not a permit will be completed will not give confident results.
+When we look at this chart, from the first year 2013, there is an increase in the number of incomplete permits. 
+ Is this a trend or is this due to how shallow the dataset is (we approach the present moment fairly quickly)?  One year isn't enough to establish a baseline.  So trying to train and predict whether or not a permit will be completed will not give confident results.
 
-What we have left as far as problems to examine, are to find trends in permit creation for each of the area, since that will tell us where an anticipated change in investment is happening, if there is any.
+What we have left as far as problems to examine, are to find trends in permit creation for each area, since that will tell us where an anticipated change in investment is happening, if there is any.
 
 So let's stick with the basic permit info.
 
@@ -145,11 +145,11 @@ df2['Month'] = df2['Permit Creation Date'].apply(lambda x: x.split('/')[0])
 
 For a time series, we also want complete years.  Looking at just a few locations, the distribution of the dates gives complete years for 2013-2017 with 2018 only having the first two months of data.
 
-Since permits are probably seasonal (following the business and budgeting cycle), having only two months of 2018 doesn't let us have a full year.  So most likely we will ignore 2018.  If we do predictions for validation, we would do them only on 2017.
+Since permits are probably seasonal (following the business and budgeting cycle), having only two months of 2018 doesn't let us have a full year.  So most likely we will ignore 2018.  If we do predictions for validation, we would do them only on 2017, which will be 1/4 of the remaining dataset (minus 2018).
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-1.png)
 
-There is a good size amount of data but it is manageable.  Let's see how we can decide geographically how to understand this permit information.
+There is a good size amount of data but it is manageable.  Notice that there is a slight trend upwards as we approach the present.  Let's see how we can decide geographically how to understand this permit information.
 
 ## Creating the geographical categories
 
@@ -159,7 +159,7 @@ Here is a map of the permit locations via the GPS coordinates for 2018.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/newplot%20(1).png)
 
-Since 42 locations is too many for us to handle, and we are after general trends, it may make sense to aggregate the neighborhood locations into fewer areas.  I have some cursory knowledge of San Francisco.  I created the areas I split them according to geographic aggregates of the 42 locations.  I ended with 5 areas like so.
+Since 42 locations are too many for us to handle, and we are after general trends, it may make sense to aggregate the neighborhood locations into fewer areas.  I have some cursory knowledge of San Francisco.  I created the areas I split them according to geographic aggregates of the 42 locations.  I ended with 5 areas like so.
 
 ```python
 locations = df['Neighborhoods - Analysis Boundaries'].unique()
@@ -238,7 +238,7 @@ py.iplot( fig, filename='sf-permits-coloration-groups' )
 
 # Model Construction
 
-For a time series analysis we will stick with either ARIMA or Seasonal Arima (SARIMAX).  Although the pyramid library has an auto-arima function, which we will use, I will attempt to find the values manually, simply to demonstrate my understanding of these relationships.
+For a time series analysis we will stick with either ARIMA or Seasonal Arima (SARIMAX).  Although the pyramid library has an auto-arima function, which I have used, I will attempt to find the values manually, simply to demonstrate my understanding of these relationships.
 
 Although intuitively all areas should show a seasonal (yearly) trend, some areas may be more or less prone to these changes.  
 
@@ -246,7 +246,7 @@ ARIMA or SARIMAX may or may not be appropriate for the data.  This step however,
 
 ## The entire city
 
-The first step when examining a time series, beyond looking at the data is to determine if the series is stationary.  Since ARIMA and SARIMAX only work on series that have a relatively consistent mean and deviation as the models work off integrating autocorrelation/differences of the same instance per period with a rolling average.  As is standard practice, there are two methods for determining stationarity.  The first is to do a rolling mean and average and chart the difference.  The second is to run an Augmented Dickey-Fuller test.  An Augmented Dickey-Fuller test is a way of seeing whether or not a trend will be explosive or not; essentially the Augmented Dickey-Fuller test attempts to calculate whether or not there is a unit root to the time series.  If there is, then the time series does not have a trend over time -- meaning that the value of the series is not a function of time.
+The first step when examining a time series, beyond looking at the data, is to determine if the series is stationary.  Since ARIMA and SARIMAX only work on series that have a relatively consistent mean and deviation as the models work off integrating autocorrelation/differences of the same instance per period with a rolling average.  As is standard practice, there are two methods for determining stationarity.  The first is to do a rolling mean and standard deviation and to chart the difference.  The second is to run an Augmented Dickey-Fuller test.  An Augmented Dickey-Fuller test is a way of seeing whether or not a trend will be explosive or not; essentially the Augmented Dickey-Fuller test attempts to calculate whether or not there is a unit root to the time series.  If there is, then the time series does not have a trend over time -- meaning that the value of the series is not a function of time.
 
 To run both tests, I have this function.  It is best to put both these tests in a function since I will be running this test often.
 
@@ -286,13 +286,15 @@ for year in years:
         all.append(temp1)
 ```
 
-Checking the stationarity yields the unsurprising result that there is in fact a trend.
+Checking the stationarity yields the unsurprising result that there is infact a trend, although very slight as we saw from the chart in "creating the time series" where I show the total number of permits per year.  It is reproduced here:
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download-1.png)
 
 ```python
 check_stationarity(all)
 ```
 
-Here we see that regardless of the different lags used for autoregression, with a p-value greater than .05 the series is not stationary,
+Here we see that regardless of the different lags used for autoregression, with a p-value greater than .05 the series is not stationary.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/downl1oad-9.png)
 
@@ -339,7 +341,7 @@ plt.tight_layout()
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/tall.png)
 
-From here you can see that there are some patterns, although it is weak.  The economy looks steady, as the trend over these 4 years is that the number of permits pulled seasonally goes up (but not by much, at a difference of .1).  There's also a trend but that is also weak as it varies around .1-.2.
+From here you can see that there are some patterns, although it is weak.  The economy looks steady, as the trend over these 4 years is that the number of permits pulled seasonally goes up (but not by much, at a difference of .1).  There's also a trend but that is also weak as it varies around 0.1 to 0.2.
 
 To remove the trend and seasonality, I can shift the series by 1.  This is where I subtract the previous value from the current.  This will lead to the first term being NaN (not a number) so I will have to drop this.  This method is one way to see if we can't find a stationarity that we can model.
 
