@@ -304,7 +304,7 @@ check_stationarity(t1_log)
 In fact, the p-value appears not to have been altered much.  What is going on?  One way to take a look and see if there are seasons or trends is to decompose the series and then to see if there is a pattern in the graphical data.
 
 ```python
-decomposition = seasonal_decompose(t1_log, freq=12)
+decomposition = seasonal_decompose(all, freq=12)
 
 trend = decomposition.trend
 seasonal = decomposition.seasonal
@@ -313,25 +313,25 @@ residual = decomposition.resid
 # Select the most recent weeks 
 
 plt.subplot(411)
-plt.plot(range(len(t1_log)), t1_log, label='Original')
+plt.plot(range(len(all)), all, label='Original')
 plt.xticks(ticks, dates)
 plt.legend(loc='best')
 plt.subplot(412)
-plt.plot(range(len(t1_log)), trend, label='Trend')
+plt.plot(range(len(all)), trend, label='Trend')
 plt.xticks(ticks, dates)
 plt.legend(loc='best')
 plt.subplot(413)
-plt.plot(range(len(t1_log)), seasonal,label='Seasonality')
+plt.plot(range(len(all)), seasonal,label='Seasonality')
 plt.xticks(ticks, dates)
 plt.legend(loc='best')
 plt.subplot(414)
-plt.plot(range(len(t1_log)), residual, label='Residuals')
+plt.plot(range(len(all)), residual, label='Residuals')
 plt.xticks(ticks, dates)
 plt.legend(loc='best')
 plt.tight_layout()
 ```
 
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/do3wnload-9.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/tall.png)
 
 From here you can see that there are some patterns, although it is weak.  The economy looks steady, as the trend over these 4 years is that the number of permits pulled seasonally goes up (but not by much, at a difference of .1).  There's also a trend but that is also weak as it varies around .1-.2.
 
@@ -514,7 +514,13 @@ for i in range(5):
 
 ### Area 0 North East
 
-The north east has many tall buildings.  I do not think I need to restate the process with the same details because it is very much like the process above.  Here is the initial rolling mean and std:
+The north east has many tall buildings.  I do not think I need to restate the process with the same details because it is very much like the process above.  
+
+To take a brief look at the decomposition I notice that there is weak seasonality but there isn't a steady trend.  I assume that this is mainly because the north east area has established properties, so there isn't that much improvement to be made overall.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/t0.png)
+
+Here is the initial rolling mean and std:
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/2231.png)
 
@@ -531,10 +537,6 @@ Critical Value (5%)           -2.923954e+00
 Critical Value (10%)          -2.600039e+00
 dtype: float64
 ```
-
-To take a brief look at the decomposition I notice that there is weak seasonality but there isn't a steady trend.  I assume that this is mainly because the north east area has established properties, so there isn't that much improvement to be made overall.
-
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/ddddd.png)
 
 I then run ACF and PACF and get the values of 1 and 1.
 
@@ -608,7 +610,13 @@ Test MSE: 0.016922
 
 ### Area 1 North
 
-This area is mostly residential property between two parks.  The process is essentially the same.  Here is the initial rolling mean and std.
+This area is mostly residential property between two parks.  The process is essentially the same.  
+
+For the decomposition there appears to be seasonality but no real trend here either.  As these neighborhoods are established, then most likely there wouldn't be that much movement as people are aging in place and not really moving or changing taste.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/t1.png)
+
+Here is the initial rolling mean and std.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/4321.png)
 
@@ -625,10 +633,6 @@ Critical Value (5%)            -2.923954
 Critical Value (10%)           -2.600039
 dtype: float64
 ```
-
-For the decomposition there appears to be seasonality but no real trend here either.  As these neighborhoods are established, then most likely there wouldn't be that much movement as people are aging in place and not really moving or changing taste.
-
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/331333.png)
 
 The ACF and PACF charts yielded the same values of 1 and 1.
 
@@ -704,7 +708,13 @@ The final rolling prediction looks like a better fit, however.
 
 ### Area 2
 
-Area 2 is mostly residential.  We follow the same process.  The initial p-value of the stationarity 0.000017 indicating that it is stationary.  Here is the initial rolling mean and std with the initial Dickey-Filler result.
+Area 2 is mostly residential.  We follow the same process.  
+
+Again there is not much seasonality, nor is there much of a trend, as it varies around .1.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/t2.png)
+
+The initial p-value of the stationarity 0.000017 indicating that it is stationary.  Here is the initial rolling mean and std with the initial Dickey-Filler result.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/23412.png)
 
@@ -733,10 +743,6 @@ Critical Value (5%)            -2.911939
 Critical Value (10%)           -2.593652
 dtype: float64
 ```
-
-Again there is not much seasonality, nor is there much of a trend, as it varies around .1.
-
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/2323.png)
 
 Both the log and non-log time series ACF and PACF charts yielded the same values of 2 and 2, which is the maximum values ARIMA can take.
 
@@ -815,6 +821,10 @@ Test MSE: 0.035429
 
 Area 3 is a mix of many different areas, including some of the hipster areas which around the time of the 2008 crash were very affordable.
 
+We can also examine the time series by decomposing it.  As all the other seasonality and trends then to be fairly small, so we would expect the same from this time series.  Our expectations are borne out, although we see that this hipster area sees fairly steady rise in development.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/t3.png)
+
 The p-value of the unaltered time series with the Augmented Dickey-Fuller test is 0.285075.  The log p-value is 0.229438.  When taking the difference of the log, the p-value is 0.000280.
 
 Here is the initial rolling mean and std and then the final results of the Dickey-Fuller test.
@@ -836,10 +846,6 @@ dtype: float64
 With ACF and PACF we get values of 2 and 2 as the limit but the actual values we can run with are an order of (2,1,1).
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/down4load-9.png)
-
-We can also examine the time series by decomposing it.  As all the other seasonality and trends then to be fairly small, so we would expect the same from this time series.  Our expectations are borne out, although we see that this hipster area sees fairly steady rise in development.
-
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/ww.png)
 
 When we run ARIMA with an order of (2,1,1) we get an MSE of 0.030873.
 
@@ -914,6 +920,10 @@ Test MSE: 0.030873
 
 ### Area 4 is the outer area of SF, which has many hipster areas that are still in development.
 
+When we look at the decomposition, there seems to be a little stronger seasonality and a stronger trend, which is perhaps expected since this area is less developed than the other, traditionally being a spill over area.  With all the development money, and the all ways people want to revolutionize urban living, it makes sense that this underdeveloped area would see more development as we approach the present day, as housing prices rose high enough to make this spill over area worth developing.  Since Area 3 saw development, it makes sense that development would spread further south as the traditionally hip areas get gentrified.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/t4.png)
+
 The p-value of the unaltered time series with the Augmented Dickey-Fuller test is 0.096615.  This is the initial rolling mean and std.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/9981.png)
@@ -935,10 +945,6 @@ dtype: float64
 When taking the ACF and PACF we return to the baseline values of 1 and 1.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download1-9.png)
-
-When we look at the decomposition, there seems to be a little stronger seasonality and a stronger trend, which is perhaps expected since this area is less developed than the other, traditionally being a spill over area.  With all the development money, and the all ways people want to revolutionize urban living, it makes sense that this underdeveloped area would see more development as we approach the present day, as housing prices rose high enough to make this spill over area worth developing.  Since Area 3 saw development, it makes sense that development would spread further south as the traditionally hip areas get gentrified.
-
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/down55load-9.png)
 
 When testing the residuals of ARIMA with an order of (1,1,1) we get
 
