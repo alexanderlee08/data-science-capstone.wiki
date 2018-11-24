@@ -1,11 +1,11 @@
 This capstone is centered around discovering and predicting trends of San Francisco city building permit issuance. 
  The data for this comes from https://www.kaggle.com/aparnashastry/building-permit-applications-data.
 
-The issuance and completion of building permits allows cities, developers, realtors and residents to understand how a city is changing.  Real estate and real estate development remains one of, if not the most asset intensive industry humans engage in, at least terms of GDP.  The top wealthiest individuals do so because of land and property.  Property increases or decreases in value due to the neighborhood and the residents and users of buildings.
+The issuance and completion of building permits allows cities, developers, realtors and residents to understand how a city is changing.  Real estate and real estate development remains one of, if not the most asset intensive industry humans engage in, at least terms of GDP.  The top wealthiest individuals do so because real property is a limited commodity that will often increase with time.  Maximizing returns means buying and selling property in anticipation of above average increases in value.  Property changes in value due to the neighborhood, the residents and changes in business.
 
-There are plenty of direct metrics for determining property value.  Among them are demographics of the residents (including traffic flow, age and income level, density) as well as numbers associated with the property itself, such as the price of transactions and the amount of rent.  An under explored indirect metric would be the issuance of building permits. 
+There are plenty of direct metrics for determining property value.  Among them are demographics of the residents (including traffic flow, age and income level, density) as well as numbers associated with the property itself, such as the price of transactions and the amount of rent.  An under-explored indirect metric would be the issuance of building permits. 
 
-Building permits can be used to predict future trends for value of property and use.  Building permits can show which areas are being heavily improved, which can predict increases (or decreases) in rent, transaction and shifts in population and use.  From the municipal level, building permits can tell us how residents respond to changes in the economy, city policy and desired lifestyles.
+Building permits can be used to predict future trends for changes in value and use.  Building permits can show which areas are being heavily improved, which can predict increases (or decreases) in rent, transaction and shifts in population and use.  From the municipal level, building permits can tell us how residents respond to changes in the economy, city policy and desired lifestyles.
 
 It is beyond the scope of this capstone to examine too deeply into building permits due to the amount of incomplete information in this dataset.  As a result, we will be looking primarily into the number of permits issued and the number of permits completed.
 
@@ -13,7 +13,7 @@ Due to the type of data involved, we will use some minimal geographical data to 
 
 # Dataset Exploration and Preprocessing
 
-Be we dive into creating time series for permit creation with ARIMA, there are a variety of directions we can go.
+Before we dive into creating time series for permit creation with ARIMA, there are a variety of directions we can go.
 
 ## Considerations of Method
 Here is a list of considerations for finding better results.  We will not be pursuing these as each of these will take more time than is necessary for this project.
@@ -21,15 +21,20 @@ Here is a list of considerations for finding better results.  We will not be pur
 1. We could use SARIMAX, the seasonal version of ARIMA.  The seasonal value in none of the Areas was very high, so I did not consider it.
 
 2. We could use pyramind's algorithm auto_arima with a wide variety of variables.  I chose not to do this because I wanted to demonstrate my understanding of the basic time series analysis.  I also wanted to show off how I could learn a complex topic fairly quickly.
+
 2.1 We could also use MSE instead of AIC in order to see if minimizing MSE could give us better predictions.
 
 3. We could split the area into any number of ways, including:
+
 3.1 ...using forms of clustering in order to attempt to understand relationships for each permit.  
+
 3.2 ...charting the times in which permits were opened, and group areas that generally open permits together.
+
 3.3 ...getting a baseline for permits open for all areas at all times and then -- subtract that baseline from the entire dataset and see if there are any patterns -- see if per area there was some relationship
 3.4 Run ARIMA or SARIMAX on each neighborhood as named by the dataset and then create a heat map for which areas tend to open faster... we could then see if there was a natural grouping that way.
 
 4. Since time series is dependent on the period with autocorrelation, we could use a Fourier transform in order to align the periods.  When we do that, we could describe the time series as a compression of many Fourier transformations.  We could then use that to make predictions (per area).
+
 4.1 We could combine Fourier transform for neighborhoods in order to group the areas.
 
 5. We could also use XGBoost to predict results for a timeseries.
