@@ -1080,6 +1080,8 @@ Given that the mean of the residuals are all around zero, we can be satisfied th
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/dowad-10.png)
 
+## Conclusion
+
 Finally, from this analysis, we can see that Area 4, while the most underdeveloped and southmost area of SF is worth investing and developing in.  Area 1 also has a need for attention.  Since the trends are increasing and the permits are not complete, it's worth speculating that the increase in value for each area is not fully reflected in property values as the most recent permits (which are also a majority of the permits) are not yet complete.
 
 Areas 4 and 1 are also the area that will need the most staffing and attention from the city, assuming that trends continue in the future.
