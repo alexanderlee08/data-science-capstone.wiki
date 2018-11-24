@@ -22,7 +22,7 @@ Here is a list of considerations for finding better results.  We will not be pur
 
 2. We could use pyramind's algorithm auto_arima with a wide variety of variables.  I chose not to do this because I wanted to demonstrate my understanding of the basic time series analysis.  I also wanted to show off how I could learn a complex topic fairly quickly.
 
-2.1 We could also use MSE instead of AIC in order to see if minimizing MSE could give us better predictions.
+2.1. We could also use MSE instead of AIC in order to see if minimizing MSE could give us better predictions.
 
 3. We could split the area into any number of ways, including:
 
