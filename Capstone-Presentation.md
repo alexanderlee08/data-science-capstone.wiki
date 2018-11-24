@@ -1006,7 +1006,7 @@ The distribution looks fairly normal around zero.
 
 When running ARIMA with an order of (1,1,1) we get a MSE of 0.031533 which is worse than the baseline.
 
-When running the rolling forecast, we have a difference in when the peak is presented around June of 2017, which is around the time where most of the predictions were also off in other areas.
+When running the rolling forecast, we have an interesting confidence interval which covers what is really a modest trend.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/343431.png)
 
