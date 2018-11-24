@@ -1014,9 +1014,7 @@ Test MSE: 0.031533
 
 # Data Analysis and Conclusion
 
-Only Area 0 has a lower MSE than the total SF permit area.  The horizontal line is the mean square error of the entire city.
-
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/1221.png)
+## Trends
 
 The overall trend is only a slight increase, which isn't too surprising since the overall permit creation number was only trending up slightly.  Area 1 and Area 4 have the greatest upward trend, making up most of the increase.  Area 4 in particular, despite being one of the slimmer areas has one of the larger number of permits as it is an area deep in development.  Area 1 has a smaller number of permits opened, but for the area there was a great increase.
 
@@ -1050,7 +1048,10 @@ This chart shows the relative increase for each area over this 4 year period of 
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/increase.png)
 
-When looking at seasonality, Area 4 looks to be the greatest amount of influence as the total city seasonally follows area 4.
+
+## Seasonality
+
+When looking at seasonality, Area 4 looks to be the greatest amount of influence as the total city seasonally follows area 4.  The change appears fairly slight overall, so SARIMAX was not examined.
 
 ```python
 demposition = seasonal_decompose(total, freq=12)
@@ -1070,10 +1071,15 @@ plt.xticks(ticks, dates)
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/seasonal.png)
 
-Given that the mean of the residuals are all around zero, we can be satisfied that with our limited data (4 years total, with only 3 years to train), our models are actually fairing pretty accurately.  From the MSE and the residual mean, it appears that Area 0 has the both the most accuracy and the greatest bias, but even then the bias is pretty close to zero and the MSE of the other Areas is still under 0.05.
+## Model Accuracy
+Only Area 0 has a lower MSE than the total SF permit area.  The horizontal line is the mean square error of the entire city.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/1221.png)
+
+Given that the mean of the residuals are all around zero, we can be satisfied that with our limited data (4 years total, with only 3 years to train), our models are actually fairing pretty accurately.  From the MSE and the residual mean, it appears that Area 0 has the both the most accuracy and the greatest bias, but even then the bias is pretty close to zero and the MSE of the other Areas is still under 0.05, making the forecasts fairly accurate.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/dowad-10.png)
 
-From this, we can see that Area 4, the most underdeveloped and southmost area of SF is worth investing and developing in.  It is also the area that will need the most staffing and attention from the city, assuming that trends continue in the future.
+Finally, from this analysis, we can see that Area 4, while the most underdeveloped and southmost area of SF is worth investing and developing in.  It is also the area that will need the most staffing and attention from the city, assuming that trends continue in the future.
 
 This concludes my presentation.
