@@ -536,7 +536,7 @@ for i in range(5):
 
 The north east has many tall buildings.  I do not think I need to restate the process with the same details because it is very much like the process above.  
 
-To take a brief look at the decomposition I notice that there is weak seasonality but there isn't a steady trend.  I assume that this is mainly because the north east area has established properties, so there isn't that much improvement to be made overall.
+To take a brief look at the decomposition I notice that there is weak seasonality and there is a steady but weak trend.  I say this trend is weak because the permit numbers in the thousand and the increase a hundred or so.  I assume that this is mainly because the northeast area has established properties, so there isn't that much improvement to be made overall although there must be a change of businesses moving in and out of commercial units (assuming it takes a permit to do tenant improvements for commercial property).
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/t0.png)
 
@@ -598,7 +598,7 @@ min    -0.268076
 max     0.241672
 ```
 
-The curve is nicely distributed around zero.
+The curve is nicely distributed around zero so there is very little bias in the model.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/downlo3ad-9.png)
 
@@ -640,7 +640,7 @@ Here is the initial rolling mean and std.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/4321.png)
 
-The initial p-value of the stationarity is 0.910256.  After taking the log, the value went to 0.833993.  Taking the difference of the log yielded 0.000008.
+The initial p-value of the stationarity is 0.910256.  After taking the log, the value went to 0.833993.  Taking the difference of the log yielded 0.000008 so we have found stationarity.
 
 ```python
 Results of Dickey-Fuller Test:
@@ -730,7 +730,7 @@ The final rolling prediction looks like a better fit, however.
 
 Area 2 is mostly residential.  We follow the same process.  
 
-Again there is not much seasonality, nor is there much of a trend, as it varies around .1.  This is in contrast to Area 1, which is also residental.  This may be because the size of this area is much bigger, or it could be because the neighborhoods have working families which are less likely to move due to pressures in changes of price than in Area 1.  Either way, this is speculatory given the scope of this dataset.
+Again there is not much seasonality, nor is there much of a trend, as it varies around 0.1.  This is in contrast to Area 1, which is also residential.  This may be because the size of this area is much bigger, or it could be because the neighborhoods have working families which are less likely to move due to pressures in changes of price than in Area 1.  Either way, this is speculatory given the scope of this dataset.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/t2.png)
 
@@ -934,13 +934,11 @@ Predicted Rate = 6.955440, Expected Rate = 6.834109
 Printing Mean Squared Error of Predictions...
 Test MSE: 0.030873
 ```
-
-****
-
+Again, a fairly accurate model.
 
 ### Area 4 is the outer area of SF, which has many hipster areas that are still in development.
 
-When we look at the decomposition, there seems to be a little stronger seasonality and a stronger trend, which is perhaps expected since this area is less developed than the other, traditionally being a spill over area.  With all the development money, and the all ways people want to revolutionize urban living, it makes sense that this underdeveloped area would see more development as we approach the present day, as housing prices rose high enough to make this spill over area worth developing.  Since Area 3 saw development, it makes sense that development would spread further south as the traditionally hip areas get gentrified.
+When we look at the decomposition, there seems to be a little stronger seasonality and a stronger trend, which is perhaps expected since this area is less developed than the other, traditionally being a spillover area.  With all the development money and all the ways people want to revolutionize urban living, it makes sense that this underdeveloped area would see more development as we approach the present day, as housing prices rose high enough to make this spillover area worth developing.  Since Area 3 saw development, it makes sense that development would spread further south as the traditionally hip areas get gentrified.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/t4.png)
 
@@ -948,7 +946,7 @@ The p-value of the unaltered time series with the Augmented Dickey-Fuller test i
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/9981.png)
 
-With the log, the value is 0.096517.  With the difference of the log the value is 4.806022e-21.  
+With the log, the value is 0.096517.  With the difference of the log the value is 4.806022e-21, which is very close to zero.  
 
 ```python
 Results of Dickey-Fuller Test:
@@ -1008,7 +1006,7 @@ The distribution looks fairly normal around zero.
 
 When running ARIMA with an order of (1,1,1) we get a MSE of 0.031533 which is worse than the baseline.
 
-When running the rolling forecast, we have a difference in when the peak is presented around June of 2017.
+When running the rolling forecast, we have a difference in when the peak is presented around June of 2017, which is around the time where most of the predictions were also off in other areas.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/55download-10.png)
 
@@ -1031,6 +1029,7 @@ Predicted Rate = 5.458323, Expected Rate = 5.680173
 Printing Mean Squared Error of Predictions...
 Test MSE: 0.031533
 ```
+Our models are all fairly accurate.
 
 # Data Analysis and Conclusion
 
@@ -1096,7 +1095,7 @@ Only Area 0 has a lower MSE than the total SF permit area.  The horizontal line 
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/1221.png)
 
-Given that the mean of the residuals are all around zero, we can be satisfied that with our limited data (4 years total, with only 3 years to train), our models are actually fairing pretty accurately.  From the MSE and the residual mean, it appears that Area 0 has the both the most accuracy and the greatest bias, but even then the bias is pretty close to zero and the MSE of the other Areas is still under 0.05, making the forecasts fairly accurate.
+Given that the mean of the residuals are all around zero, we can be satisfied that with our limited data (4 years total, with only 3 years to train), our models are actually fairing pretty accurately.  From the MSE and the residual mean, it appears that Area 0 has the both the most accuracy and the greatest bias, but even then the bias is pretty close to zero and the MSE of the other Areas is still under 0.05, meaning the forecasts are fairly accurate.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/dowad-10.png)
 
