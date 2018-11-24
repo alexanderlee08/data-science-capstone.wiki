@@ -337,7 +337,7 @@ From here you can see that there are some patterns, although it is weak.  The ec
 
 To remove the trend and seasonality, I can shift the series by 1.  This is where I subtract the previous value from the current.  This will lead to the first term being NaN (not a number) so I will have to drop this.  This method is one way to see if we can't find a stationarity that we can model.
 
-```pyton
+```python
 t1_log_dif = pd.DataFrame(t1_log)- pd.DataFrame(t1_log).shift()
 plt.plot(t1_log_dif.index, t1_log_dif.values)
 plt.ylabel('variance')
@@ -534,7 +534,7 @@ dtype: float64
 
 To take a brief look at the decomposition I notice that there is weak seasonality but there isn't a steady trend.  I assume that this is mainly because the north east area has established properties, so there isn't that much improvement to be made overall.
 
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/ddd.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/ddddd.png)
 
 I then run ACF and PACF and get the values of 1 and 1.
 
@@ -628,7 +628,7 @@ dtype: float64
 
 For the decomposition there appears to be seasonality but no real trend here either.  As these neighborhoods are established, then most likely there wouldn't be that much movement as people are aging in place and not really moving or changing taste.
 
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/331.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/331333.png)
 
 The ACF and PACF charts yielded the same values of 1 and 1.
 
