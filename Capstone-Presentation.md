@@ -22,7 +22,7 @@ Here is a list of considerations for finding better results.  We will not be pur
 
 2. We could use pyramind's algorithm auto_arima with a wide variety of variables.  I chose not to do this because I wanted to demonstrate my understanding of the basic time series analysis.  I also wanted to show off how I could learn a complex topic fairly quickly.
 
-2.1. We could also use MSE instead of AIC in order to see if minimizing MSE could give us better predictions.
+2.1 We could also use MSE instead of AIC in order to see if minimizing MSE could give us better predictions.
 
 3. We could split the area into any number of ways, including:
 
@@ -31,11 +31,12 @@ Here is a list of considerations for finding better results.  We will not be pur
 3.2 ...charting the times in which permits were opened, and group areas that generally open permits together.
 
 3.3 ...getting a baseline for permits open for all areas at all times and then -- subtract that baseline from the entire dataset and see if there are any patterns -- see if per area there was some relationship
-3.4 Run ARIMA or SARIMAX on each neighborhood as named by the dataset and then create a heat map for which areas tend to open faster... we could then see if there was a natural grouping that way.
+
+3.4 ...running ARIMA or SARIMAX on each neighborhood as named by the dataset and then create a heat map for which areas tend to open faster.  This would allow for a graphical representation of clustering.
 
 4. Since time series is dependent on the period with autocorrelation, we could use a Fourier transform in order to align the periods.  When we do that, we could describe the time series as a compression of many Fourier transformations.  We could then use that to make predictions (per area).
 
-4.1 We could combine Fourier transform for neighborhoods in order to group the areas.
+4.1. We could combine Fourier transform for neighborhoods in order to group the areas.
 
 5. We could also use XGBoost to predict results for a timeseries.
 
