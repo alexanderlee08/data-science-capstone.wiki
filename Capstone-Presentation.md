@@ -61,7 +61,7 @@ When we look at (in)completion in terms of a time series, however, the results a
 
 The trade off happens around mid-2015.
 
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/download.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/area.png)
 
 When we look at this chart, from the first year 2013, there is an increase in the number of incompleted permits. 
  Is this a trend or is this due to the closeness of the present?  One year isn't enough to establish a baseline.  So trying to train and predict on whether or not a permit will be completed will not give confident results.
