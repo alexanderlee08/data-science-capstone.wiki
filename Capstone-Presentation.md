@@ -612,7 +612,7 @@ Test MSE: 0.016922
 
 This area is mostly residential property between two parks.  The process is essentially the same.  
 
-For the decomposition there appears to be seasonality but no real trend here either.  As these neighborhoods are established, then most likely there wouldn't be that much movement as people are aging in place and not really moving or changing taste.
+For the decomposition there appears to be seasonality but there is a steady trend here.  As these neighborhoods are established but with the increase in economic viability, we see this neighborhood changing rapidly, perhaps due to the individuals living there in proximity to downtown.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/t1.png)
 
@@ -710,7 +710,7 @@ The final rolling prediction looks like a better fit, however.
 
 Area 2 is mostly residential.  We follow the same process.  
 
-Again there is not much seasonality, nor is there much of a trend, as it varies around .1.
+Again there is not much seasonality, nor is there much of a trend, as it varies around .1.  This is in contrast to Area 1, which is also residental.  This may be because the size of this area is much bigger, or it could be because the neighborhoods have working families which are less likely to move due to pressures in changes of price than in Area 1.  Either way, this is speculatory given the scope of this dataset.
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/t2.png)
 
@@ -1018,7 +1018,57 @@ Only Area 0 has a lower MSE than the total SF permit area.  The horizontal line 
 
 ![](https://github.com/alexanderlee08/data-science-capstone/blob/master/1221.png)
 
-The overall trend is only a slight increase, which isn't too surprising since the overall permit creation number was only trending up slightly.  As expected, Area 3 and Area 4 has the greatest upward trend, making up most of the increase.  Area 4 in particular, despite being one of the slimmer areas has one of the larger number of permits as it is an area deep in development.
+The overall trend is only a slight increase, which isn't too surprising since the overall permit creation number was only trending up slightly.  Area 1 and Area 4 have the greatest upward trend, making up most of the increase.  Area 4 in particular, despite being one of the slimmer areas has one of the larger number of permits as it is an area deep in development.  Area 1 has a smaller number of permits opened, but for the area there was a great increase.
+
+```python
+seasonal = list()
+trend = list()
+for index in range(5):
+    temp = list()
+    temp1 = list()
+    decomposition = seasonal_decompose(timeseries[index], freq=12)
+
+    temp1 = decomposition.trend
+    temp = decomposition.seasonal
+    seasonal.append(temp)
+    trend.append(temp1)
+
+t0 = (np.nanmax(trend[0]) - np.nanmin(trend[0])) / np.nanmean(trend[0])
+t1 = (np.nanmax(trend[1]) - np.nanmin(trend[1])) / np.nanmean(trend[1])
+t2 = (np.nanmax(trend[2]) - np.nanmin(trend[2])) / np.nanmean(trend[2])
+t3 = (np.nanmax(trend[3]) - np.nanmin(trend[3])) / np.nanmean(trend[3])
+t4 = (np.nanmax(trend[4]) - np.nanmin(trend[4])) / np.nanmean(trend[4])
+
+plt.scatter([0,1,2,3,4], [t0, t1, t2, t3, t4])
+plt.xticks([4, 3, 2, 1, 0])
+plt.xlabel('Areas')
+plt.ylabel('Absolute Ratio Increase')
+plt.title('Comparison of Increase')
+```
+
+This chart shows the relative increase for each area over this 4 year period of 2013 to 2017.
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/increase.png)
+
+When looking at seasonality, Area 4 looks to be the greatest amount of influence as the total city seasonally follows area 4.
+
+```python
+demposition = seasonal_decompose(total, freq=12)
+
+alls = decomposition.seasonal
+allt = decomposition.trend
+
+plt.plot(seasonal[0], label='Area 0')
+plt.plot(seasonal[1], label='Area 1')
+plt.plot(seasonal[2], label='Area 2')
+plt.plot(seasonal[3], label='Area 3')
+plt.plot(seasonal[4], label='Area 4')
+plt.plot(alls, label='All')
+plt.legend()
+plt.xticks(ticks, dates)
+```
+
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/seasonal.png)
 
 Given that the mean of the residuals are all around zero, we can be satisfied that with our limited data (4 years total, with only 3 years to train), our models are actually fairing pretty accurately.  From the MSE and the residual mean, it appears that Area 0 has the both the most accuracy and the greatest bias, but even then the bias is pretty close to zero and the MSE of the other Areas is still under 0.05.
 
