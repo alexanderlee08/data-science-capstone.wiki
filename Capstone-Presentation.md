@@ -363,6 +363,8 @@ check_stationarity(t1_log_dif.iloc[:,0].values)
 
 Since p-value is less than .05, from here it looks like we've found the stationary core from which to develop our model.
 
+```python
+
 The next step would be to plot the ACF and PACF plots.  Autocorrelation and partial autocorrelation model two separate aspects in the ARIMA model.  Autocorrelation plots the differences between corollary periods, that is the between same time instance but different periods.  Partial autocorrelation plots the moving average.  Both of these can take different lag values.  Since our series doesn't include data that is very deep, as it is only 4 years long, I anticipate that most of the models we will arrive at will have values of either 0, 1 or 2.
 
 I model the shifted log series because that stationarity will allow these plots to show me graphically.  On both graphs, where the value drops to zero, we will have the lag value for each.  Since the drop off will come soon, I only show up to the first 20 values each.
