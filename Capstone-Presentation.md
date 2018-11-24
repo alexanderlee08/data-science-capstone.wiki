@@ -1046,7 +1046,7 @@ plt.title('Comparison of Increase')
 
 This chart shows the relative increase for each area over this 4 year period of 2013 to 2017.
 
-![](https://github.com/alexanderlee08/data-science-capstone/blob/master/increase.png)
+![](https://github.com/alexanderlee08/data-science-capstone/blob/master/increase2.png)
 
 
 ## Seasonality
