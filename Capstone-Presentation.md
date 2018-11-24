@@ -364,6 +364,16 @@ check_stationarity(t1_log_dif.iloc[:,0].values)
 Since p-value is less than .05, from here it looks like we've found the stationary core from which to develop our model.
 
 ```python
+Results of Dickey-Fuller Test:
+Test Statistic                -6.328910e+00
+p-value                        2.939277e-08
+#Lags Used                     1.000000e+01
+Number of Observations Used    4.800000e+01
+Critical Value (1%)           -3.574589e+00
+Critical Value (5%)           -2.923954e+00
+Critical Value (10%)          -2.600039e+00
+dtype: float64
+```
 
 The next step would be to plot the ACF and PACF plots.  Autocorrelation and partial autocorrelation model two separate aspects in the ARIMA model.  Autocorrelation plots the differences between corollary periods, that is the between same time instance but different periods.  Partial autocorrelation plots the moving average.  Both of these can take different lag values.  Since our series doesn't include data that is very deep, as it is only 4 years long, I anticipate that most of the models we will arrive at will have values of either 0, 1 or 2.
 
